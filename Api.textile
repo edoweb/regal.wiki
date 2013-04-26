@@ -5,7 +5,7 @@ h1. Erzeugen
 h2. Ein leeres Objekt oder Objektteil anlegen
 
 bc.. PUT/POST http://localhost/resources/edoweb:uuid
-p.
+
 bc..  REQUEST application/json
 { "type" : "<monograph | ejournal | webpage | webpageVersion | ejournalVolume>", "parentPid" : "edoweb:uuid" }
 
@@ -13,7 +13,6 @@ bc.. Beispiel
 curl -i -u user:password -XPUT http://localhost/resources/edoweb:1234 -d '{"type":"monograph"}' -H "Content-Type:application/json";echo
 curl -i -u user:password -XPUT http://localhost/resources/edoweb:2345 -d '{"type":"ejournal"}' -H "Content-Type:application/json";echo
 curl -i -u user:password -XPUT http://localhost/resources/edoweb:3456 -d '{"type":"ejournalVolume","parentPid":"edoweb:2345"}' -H "Content-Type:application/json";echo
-
 
 h3. Variante (deprecated)
 
