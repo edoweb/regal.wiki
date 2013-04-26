@@ -1,0 +1,240 @@
+Die Schnittstelle (API) dient der maschinellen Anbindung der Speicherschicht (Fedora) an die weiteren Edoweb3-Komponenten und steht auch anderen Systemen offen.
+
+h1. Erzeugen
+
+h2. Ein leeres Objekt oder Objektteil anlegen
+
+bc.. PUT/POST http://localhost/resources/edoweb:uuid
+p.
+bc..  REQUEST application/json
+{ "type" : "<monograph | ejournal | webpage | webpageVersion | ejournalVolume>", "parentPid" : "edoweb:uuid" }
+
+bc.. Beispiel
+curl -i -u user:password -XPUT http://localhost/resources/edoweb:1234 -d '{"type":"monograph"}' -H "Content-Type:application/json";echo
+curl -i -u user:password -XPUT http://localhost/resources/edoweb:2345 -d '{"type":"ejournal"}' -H "Content-Type:application/json";echo
+curl -i -u user:password -XPUT http://localhost/resources/edoweb:3456 -d '{"type":"ejournalVolume","parentPid":"edoweb:2345"}' -H "Content-Type:application/json";echo
+
+
+h3. Variante (deprecated)
+
+bc.. PUT/POST http://localhost/<monograph | ejournal | webpage>/edoweb:uuid
+PUT/POST http://localhost/<monograph | ejournal | webpage>/edoweb:uuid/< webpageVersion | ejournalVolume>
+
+bc.. Beispiel
+curl -i -u user:password -XPUT http://localhost/monograph/edoweb:1234 ;echo
+curl -i -u user:password -XPUT http://localhost/ejournal/edoweb:2345 ;echo
+curl -i -u user:password -XPUT http://localhost/ejournal/edoweb:2345/ejournalVolume/edoweb:3456 ;echo
+
+
+h2. Deskriptive Metadaten setzen
+
+bc.. PUT http://localhost/resources/edoweb:uuid/metadata
+
+bc.. Beispiel
+curl -u user:password -XPUT  http://localhost/resources/edoweb:1234/metadata -d "<http://localhost/resources/edoweb:1234> <http://purl.org/dc/elements/1.1/creator> <http://d-nb.info/gnd/118696432> .";echo
+
+
+h2. Daten setzen
+
+bc.. PUT http://localhost/resources/edoweb:uuid/data
+
+bc.. REQUEST multipart/mixed
+
+bc.. Beispiel
+curl -i -u user:password -XPUT http://localhost/resources/edoweb:1234/data --form "data=@test.pdf" --form "type=application/pdf" -H "Content-Type:multipart/mixed";echo
+
+
+h1. Anzeigen
+
+h2. Anzeigen einer Aggregation
+
+bc.. GET http://localhost/resources/edoweb:uuid
+--> 303
+http://localhost:resources/edoweb:uuid/about
+
+bc.. RESPONSE application/json, application/xml ,text/html
+
+Digitool Metadaten
+
+Lobid Metadaten
+
+Links
+
+bc.. Beispiel
+curl -i -L http://localhost/resources/edoweb:4590960
+HTTP/1.1 303 See Other
+Date: Fri, 12 Apr 2013 05:33:05 GMT
+Server: Apache-Coyote/1.1
+Location: /resources/edoweb:4590960/about
+Content-Type: application/json
+Content-Length: 0
+
+HTTP/1.1 200 OK
+Date: Fri, 12 Apr 2013 05:33:05 GMT
+Server: Apache-Coyote/1.1
+Content-Type: application/json
+Transfer-Encoding: chunked
+
+{
+"alephid":"HT017246115",
+
+"cacheUrl":"http://localhost/edobase/4590960",
+
+"creator":"Brack, Carole",
+
+"culturegraphUrl":"http://www.culturegraph.org/about/HT017246115",
+
+"description":["Kaiserslautern, Techn. Univ., Bachelorarbeit 2012","Konzepte für ein erfolgreiches Standortmarketing am Beispiel von der Nordstad in Luxemburg"],
+
+"digitoolUrl":"http://klio.hbz-nrw.de:1801/webclient/MetadataManager?pid=4590960",
+
+"fedoraUrl":"http://localhost/fedora/objects/edoweb:4590960","
+
+hasPart":["http://localhost/resources/edoweb:4590963","http://localhost/resources/edoweb:4590964","http://localhost/resources/edoweb:4590967","http://localhost/resources/edoweb:4590968","http://localhost/resources/edoweb:4590971","http://localhost/resources/edoweb:4590972"],
+
+"hasPartName":["JBl 1_2002_Seite 1-14","JBl 1_2002_Seite 1-14","JBl 2_2002_Seite 15-46","JBl 2_2002_Seite 15-46","JBl 3_2002_Seite 47-50","JBl 3_2002_Seite 47-50"],
+
+"identifier":"edoweb:4590960","language":"ger",
+
+"lobidUrl":"http://www.lobid.org/resource/HT017246115",
+
+"predicates":[{"value":{"@type":"xs:string","$":"http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack"}},{"value":{"@type":"xs:string","$":"http://d-nb.info/gnd/1023072823"}},{"value":{"@type":"xs:string","$":"http://193.30.112.134/F/?func=find-c&ccl_term=IDN%3DHT017246115"}},{"value":{"@type":"xs:string","$":"Konzepte für ein erfolgreiches Standortmarketing am Beispiel von der Nordstad in Luxemburg"}},{"value":{"@type":"xs:string","$":"http://purl.org/dc/terms/BibliographicResource"}},{"value":{"@type":"xs:string","$":"http://purl.org/ontology/bibo/Book"}},{"value":{"@type":"xs:string","$":"http://purl.org/vocab/frbr/core#Manifestation"}},{"value":{"@type":"xs:string","$":"2012"}},{"value":{"@type":"xs:string","$":"Kaiserslautern"}},{"value":{"@type":"xs:string","$":"http://id.loc.gov/vocabulary/iso639-2/deu"}},{"value":{"@type":"xs:string","$":"ARB 095/12-Brack"}},{"value":{"@type":"xs:string","$":"http://lobid.org/organisation/DE-386-02"}},{"value":{"@type":"xs:string","$":"http://lobid.org/resource/HT017246115"}},{"value":{"@type":"xs:string","$":"http://purl.org/vocab/frbr/core#Item"}}],
+
+"risearchUrl":"http://localhost/fedora/risearch?type=triples&lang=spo&format=RDF/XML&query=%3Cinfo:fedora/edoweb:4590960%3E%20*%20*",
+
+"title":"Konzepte für ein erfolgreiches Standortmarketing am Beispiel von der Nordstad in Luxemburg",
+
+"type":"contentType:ejournal",
+
+"uri":"http://localhost/resources/edoweb:4590960",
+
+"verbundUrl":"http://193.30.112.134/F/?func=find-c&ccl_term=IDN%3DHT017246115",
+
+"year":"2012"
+}
+
+h2. Anzeigen Deskriptive Metadaten
+
+bc.. GET http://localhost/resources/edoweb:uuid/metadata
+--> 307 http://localhost/fedora/objects/edoweb:uuid/datastream/metadata/content
+
+bc.. REQUEST undefined
+
+bc.. RESPONSE text/plain
+
+
+bc.. HTTP-STATUS undefined
+
+bc.. Beispiel
+curl -i -L -XGET http://localhost/resources/edoweb:1234/metadata;echo
+
+bc.. Beispiel
+curl -i -L http://localhost/resources/edoweb:4590960/metadata
+HTTP/1.1 200 OK
+Date: Fri, 12 Apr 2013 05:35:53 GMT
+Server: Apache-Coyote/1.1
+Content-Type: text/plain
+Vary: Accept-Encoding
+Transfer-Encoding: chunked
+
+<http://lobid.org/resource/HT017246115> <http://purl.org/vocab/frbr/core#exemplar> <http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack> .
+<http://lobid.org/resource/HT017246115> <http://purl.org/dc/elements/1.1/creator> <http://d-nb.info/gnd/1023072823> .
+<http://lobid.org/resource/HT017246115> <http://xmlns.com/foaf/0.1/isPrimaryTopicOf> <http://193.30.112.134/F/?func=find-c&ccl_term=IDN%3DHT017246115> .
+<http://lobid.org/resource/HT017246115> <http://iflastandards.info/ns/isbd/elements/P1004> "Konzepte f\u00FCr ein erfolgreiches Standortmarketing am Beispiel von der Nordstad in Luxemburg" .
+<http://lobid.org/resource/HT017246115> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/BibliographicResource> .
+<http://lobid.org/resource/HT017246115> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ontology/bibo/Book> .
+<http://lobid.org/resource/HT017246115> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/vocab/frbr/core#Manifestation> .
+<http://lobid.org/resource/HT017246115> <http://purl.org/dc/terms/issued> "2012" .
+<http://lobid.org/resource/HT017246115> <http://iflastandards.info/ns/isbd/elements/P1016> "Kaiserslautern" .
+<http://lobid.org/resource/HT017246115> <http://purl.org/dc/terms/language> <http://id.loc.gov/vocabulary/iso639-2/deu> .
+<http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack> <http://purl.org/ontology/daia/label> "ARB 095/12-Brack" .
+<http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack> <http://purl.org/vocab/frbr/core#owner> <http://lobid.org/organisation/DE-386-02> .
+<http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack> <http://purl.org/vocab/frbr/core#exemplarOf> <http://lobid.org/resource/HT017246115> .
+<http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/vocab/frbr/core#Item> .
+
+
+
+h2. Anzeigen Daten
+
+bc.. GET http://localhost/resources/edoweb:uuid/data
+-->307
+http://localhost/fedora/objects/edoweb:uuid/datastream/data/content
+
+bc..  curl -i -L -XGET http://localhost/monograph/edoweb:testMonograph/data > data.pdf;echo
+
+h2. Anzeigen aller Objekte eines Typs
+
+bc.. GET http://localhost/<monograph|ejournal|webpage>/
+GET|http://localhost/<monograph|ejournal|webpage>/edoweb:uuid/<ejournalVolume|webpageVersion>/
+
+bc.. RESPONSE
+{ "list":["edoweb:uuid" , "edoweb:uuid" , ...] }
+
+bc.. Beispiel
+jan@firefly:/opt/edoweb/edoweb2$ curl -i -L http://localhost/ejournal/;echo
+HTTP/1.1 200 OK
+Date: Fri, 12 Apr 2013 05:37:47 GMT
+Server: Apache-Coyote/1.1
+Content-Type: application/json
+Transfer-Encoding: chunked
+
+{"list":["edoweb:4676380","edoweb:4209115","edoweb:3196432","edoweb:4681135","edoweb:2505584","edoweb:4243583","edoweb:4243702","edoweb:4342747","edoweb:4342764","edoweb:4342866","edoweb:4342874","edoweb:4342893","edoweb:4342907","edoweb:4342921","edoweb:4342932","edoweb:4342935","edoweb:4342834","edoweb:2470307","edoweb:4243401","edoweb:4342821","edoweb:3237397","edoweb:4221188","edoweb:4243737","edoweb:4243766","edoweb:3234833","edoweb:4245296","edoweb:2505741","edoweb:4243612","edoweb:4245262","edoweb:4245310","edoweb:4243659","edoweb:3237647","edoweb:3247922","edoweb:4243667","edoweb:4245081","edoweb:4245046","edoweb:4245151","edoweb:4245186","edoweb:4245116","edoweb:4245224","edoweb:4334876","edoweb:4334950","edoweb:4334987","edoweb:4335038","edoweb:4342257","edoweb:4342299","edoweb:2686197","edoweb:3237563","edoweb:4000812","edoweb:4590960","edoweb:2470502","edoweb:4243387","edoweb:4342929","edoweb:4245273","edoweb:4436887","edoweb:4585093","edoweb:3687405","edoweb:4956475","edoweb:4686354","edoweb:4686398","edoweb:4686465","edoweb:4915690","edoweb:4966695","edoweb:4310334","edoweb:2470556","edoweb:3273325"]}
+
+bc.. Beispiel
+jan@firefly:/opt/edoweb/edoweb2$ curl -i -L http://localhost/ejournal/edoweb:4590960/volume/;echo
+HTTP/1.1 200 OK
+Date: Fri, 12 Apr 2013 05:38:28 GMT
+Server: Apache-Coyote/1.1
+Content-Type: application/json
+Transfer-Encoding: chunked
+
+{"list":["edoweb:4590963","edoweb:4590964","edoweb:4590967","edoweb:4590968","edoweb:4590971","edoweb:4590972"]}
+
+h1. Löschen
+
+h2. Alle Objekte Löschen
+
+bc.. DELETE http://localhost/resources/
+
+h2. Löschen aller Objekte eines Typs
+
+bc.. DELETE http://localhost/<monograph|ejournal|webpage>
+DELETE http://localhost/<monograph|ejournal|webpage>/edoweb:pid/<ejournalVolume | webpageVersion>
+
+h2. Löschen eines Objektes oder Objektteils
+
+bc.. DELETE http://localhost/resources/edoweb:uuid
+
+h2. Löschen von Daten
+
+bc.. DELETE http://localhost/resources/edoweb:uuid/data
+
+h2. Löschen von Metadaten
+
+bc.. DELETE http://localhost/resources/edoweb:uuid/metadata
+
+h1. Utility Funktionen
+
+h2. Ein Objekt in elasticsearch indizieren
+
+bc.. POST http://localhost/utils/index/uuid
+
+h2. Ein Objekt an die OAI-Schnittstelle propagieren
+
+bc.. POST http://localhost/utils/makeOaiSet/uuid
+
+h2. Kennzahlen und Charakteristiken ausgeben
+
+bc.. GET http://localhost/utils/profile
+
+h2. Einen OAI_DC Datenstrom aus den Metadaten generieren
+
+bc.. POST http://localhost/utils/oaidc/uuid
+
+h2. Einen XEpicur Datenstrom aus den Metadaten generieren
+
+bc.. POST http://localhost/utils/epicur/uuid
+
+h2. Textextraktion aus dem pdf erstellen (pdfbox)
+
+bc.. POST http://localhost/utils/ocr/uuid
