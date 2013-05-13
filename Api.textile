@@ -25,7 +25,7 @@ curl -i -u user:password -XPUT http://localhost/ejournal/edoweb:2345 ;echo
 curl -i -u user:password -XPUT http://localhost/ejournal/edoweb:2345/ejournalVolume/edoweb:3456 ;echo
 
 
-h2. Store descriptive metadata
+h2. Create/Update descriptive metadata
 
 bc.. PUT http://localhost/resources/edoweb:uuid/metadata
 
@@ -33,7 +33,7 @@ bc.. Example
 curl -u user:password -XPUT  http://localhost/resources/edoweb:1234/metadata -d "<http://localhost/resources/edoweb:1234> <http://purl.org/dc/elements/1.1/creator> <http://d-nb.info/gnd/118696432> .";echo
 
 
-h2. Store data
+h2. Create/Update data
 
 bc.. PUT http://localhost/resources/edoweb:uuid/data
 
