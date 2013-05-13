@@ -46,6 +46,7 @@ curl -i -u user:password -XPUT http://localhost/resources/test:1234/data --form 
 curl -i -u user:password -XPOST http://localhost/utils/index/test:1234
 
 p. Integration Test
+
 bc.. cd /opt/regal/src/integrationTests
 mvn test
 
