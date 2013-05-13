@@ -1,4 +1,4 @@
-The api provides a RESTfull interface to the storage system - currently "fedora commons":http://www.fedora-commons.org/documentation/3.0/userdocs/.
+The regal-api provides a RESTful interface to the storage system - currently "fedora commons":http://www.fedora-commons.org/documentation/3.0/userdocs/. The regal-api uses "typed nodes" which are related via hasPart, isPartOf relationships. Each node contains a data and a metadata stream. Nodes as well as types are connected to certain transformation services which provide on-the-fly access to different representations of the nodes data and metadata. 
 
 h1. Create
 
