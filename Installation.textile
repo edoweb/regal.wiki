@@ -39,13 +39,17 @@ p. Link apache to site.conf
 bc.. echo "Include /opt/archive/conf/site.conf" >> /etc/apache2/apache2.conf
 /etc/init.d/apache2 restart
 
-p. Test
+p. Manual Test
 
 bc.. curl -i -u user:password -XPUT http://localhost/resources/test:1234 -d '{"type":"monograph"}' -H "Content-Type:application/json";echo
 curl -i -u user:password -XPUT http://localhost/resources/test:1234/data --form "data=@test.pdf" --form "type=application/pdf" -H "Content-Type:multipart/mixed";echo
 curl -i -u user:password -XPOST http://localhost/utils/index/test:1234
 
-p. Finish ?!
+p. Integration Test
+bc.. cd /opt/regal/src/integrationTests
+mvn test
+
+p. Finished ?!
 Navigate your browser to http://localhost
 
 h2. Update
