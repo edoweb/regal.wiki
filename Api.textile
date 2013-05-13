@@ -43,9 +43,9 @@ bc.. Example
 curl -i -u user:password -XPUT http://localhost/resources/edoweb:1234/data --form "data=@test.pdf" --form "type=application/pdf" -H "Content-Type:multipart/mixed";echo
 
 
-h1. Display
+h1. Read
 
-h2. Display an aggregation
+h2. Read an aggregation
 
 bc.. GET http://localhost/resources/edoweb:uuid
 --> 303
@@ -112,7 +112,7 @@ hasPart":["http://localhost/resources/edoweb:4590963","http://localhost/resource
 "year":"2012"
 }
 
-h2. Display descriptive metadata
+h2. Read descriptive metadata
 
 bc.. GET http://localhost/resources/edoweb:uuid/metadata
 --> 307 http://localhost/fedora/objects/edoweb:uuid/datastream/metadata/content
@@ -153,7 +153,7 @@ Transfer-Encoding: chunked
 
 
 
-h2. Display data
+h2. Read data
 
 bc.. GET http://localhost/resources/edoweb:uuid/data
 -->307
