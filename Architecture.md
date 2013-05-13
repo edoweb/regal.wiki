@@ -1,0 +1,1 @@
+![architecture of regal](https://raw.github.com/edoweb/regal/gh-pages/img/regal.png)
