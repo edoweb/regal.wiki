@@ -1,5 +1,11 @@
 The regal-api provides a RESTful interface to the storage system - currently "fedora commons":http://www.fedora-commons.org/documentation/3.0/userdocs/. The regal-api uses "typed nodes" which are related via hasPart, isPartOf relationships. Each node contains a data and a "metadata":https://github.com/edoweb/regal/wiki/Metadata stream. Nodes as well as types are connected to certain transformation services which provide on-the-fly access to different representations of the nodes data and metadata. 
 
+h1. Types
+
+A node must have one of the following types
+
+bc.. monograph, ejournal, volume, webpage, version, file, supplement, article, issue
+
 h1. Create
 
 h2. Create object or object part
@@ -7,7 +13,7 @@ h2. Create object or object part
 bc.. PUT/POST http://localhost/resources/edoweb:uuid
 
 bc..  REQUEST application/json
-{ "type" : "<monograph | ejournal | webpage | webpageVersion | ejournalVolume>", "parentPid" : "edoweb:uuid" }
+{ "type" : "aValidType" , "parentPid" : "edoweb:uuid" }
 
 bc.. Example
 curl -i -u user:password -XPUT http://localhost/resources/edoweb:1234 -d '{"type":"monograph"}' -H "Content-Type:application/json";echo
