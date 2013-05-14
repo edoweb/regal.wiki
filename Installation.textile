@@ -32,7 +32,7 @@ chmod u+x install.sh
 
 p. Make html readable for apache user
 
-bc.. chown -R www-data /opt/archive/html
+bc.. chown -R www-data /opt/regal/html
 
 p. Link apache to site.conf
 
