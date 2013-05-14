@@ -37,6 +37,7 @@ bc.. chown -R www-data /opt/regal/html
 p. Link apache to site.conf
 
 A sample config is provided in /opt/regal/conf/site.conf. 
+
 bc.. echo "Include /opt/regal/conf/site.conf" >> /etc/apache2/apache2.conf
 /etc/init.d/apache2 restart
 
