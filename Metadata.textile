@@ -1,6 +1,6 @@
 h1. Example
 
-bc..<edoweb:pid> <http://purl.org/dc/elements/1.1/creator> <http://d-nb.info/gnd/13423779X> .
+bc.. <edoweb:pid> <http://purl.org/dc/elements/1.1/creator> <http://d-nb.info/gnd/13423779X> .
 <edoweb:pid> <http://xmlns.com/foaf/0.1/isPrimaryTopicOf> <http://193.30.112.134/F/?func=find-c&ccl_term=IDN%3DHT016652002> .
 <edoweb:pid> <http://iflastandards.info/ns/isbd/elements/P1004> "Innovation management of logistics service providers" .
 <edoweb:pid> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/BibliographicResource> .
