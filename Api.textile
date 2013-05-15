@@ -9,9 +9,11 @@ In general the regal-api supports the common HTTP-Methods on each object part. C
 h2. Nodes
 
 A node is resource with a stable URI and a well defined set of components and operations. All nodes resides at http://{host}/resources. A node is identified by an id like http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e . 
-Pathes
+Common Pathes:
 
-bc.. http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e/about http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e/data
+bc.. 
+http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e/about
+http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e/data
 http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e/metadata
 
 h2. Types
