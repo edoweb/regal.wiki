@@ -4,7 +4,7 @@ The regal-api provides a RESTful interface to the storage system - currently "fe
 
 h1. Basic concepts
 
-In general the regal-api supports the common HTTP-Methods on each object part. Clients can create new objects by PUTting a "namespaced:UUID":https://github.com/edoweb/regal/wiki/Api#namespaces and a "type":https://github.com/edoweb/regal/wiki/Api#types to the api. The api will response with a HTTP 200, if the creation was successful. The data and metadata of an object can be accessed through /data, and /metadata. 
+In general the regal-api supports the common HTTP-Methods on each object part. Clients can create new objects by PUTting a "namespaced:UUID":https://github.com/edoweb/regal/wiki/Api#namespaces and a "type":https://github.com/edoweb/regal/wiki/Api#types to the api. The api will response with a HTTP 200, if the creation was successful. The data and metadata of an object can be accessed through /data, and /metadata. A GET to the actual resource will result in a 303 redirect to /about. The /about part of an object can not be manipulated. It just gives an aggregated view on the object and its parts. In general you can put any data or metadata to a node. Though only a small set of formats is supported by Regal. For example for pdfs a dynamically fulltext extraction can be accessed through /fulltext. If want to use the out of the box /oai-pmh provider, please consider to use the following "metadata":https://github.com/edoweb/regal/wiki/metadata scheme.  
 
 h2. Types
 
