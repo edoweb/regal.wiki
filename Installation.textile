@@ -2,13 +2,13 @@ Required: *apache2 with proxy and rewrite module, maven3, git*!
 
 Download "installer.tar.gz":https://raw.github.com/edoweb/edoweb2/master/installer.tar.gz
 
-Uncompress
+h2. Uncompress
 
 bc.. wget https://raw.github.com/edoweb/edoweb2/master/installer.tar.gz 
 tar -xzf installer.tar.gz
 cd regal-installer
 
-p. Edit variables.sh as you need e.g.
+h2. Edit variables.sh as you need e.g.
 
 bc.. ARCHIVE_HOME=/opt/regal
 SERVER=localhost
@@ -25,13 +25,15 @@ DOWNLOAD=http://klio.hbz-nrw.de:1801
 OAI=http://klio.hbz-nrw.de:1801/edowebOAI
 SET=doc-type:report
 
-p. Execute
+h2. Execute
 
 bc.. mkdir /opt/regal
 chmod u+x install.sh
 ./install.sh
 
-p. Make html readable for apache user. Please refer to the manual of your linux distribution.
+h2.  Make html readable 
+
+p. Please refer to the manual of your linux distribution.
 
 bc.. chown -R www-data /opt/regal/html
 
