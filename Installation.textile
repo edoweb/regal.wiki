@@ -1,8 +1,8 @@
 Required: *apache2 with proxy and rewrite module, maven3, git*!
 
-Download "installer.tar.gz":https://raw.github.com/edoweb/edoweb2/master/installer.tar.gz
+h2. Download
 
-h2. Uncompress
+Download "installer.tar.gz":https://raw.github.com/edoweb/edoweb2/master/installer.tar.gz
 
 bc.. wget https://raw.github.com/edoweb/edoweb2/master/installer.tar.gz 
 tar -xzf installer.tar.gz
