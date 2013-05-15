@@ -39,6 +39,10 @@ p. Please refer to the manual of your linux distribution.
 
 bc.. chown -R www-data /opt/regal/html
 
+p. or something like
+
+bc.. chown -R :www /opt/regal/html
+
 h2. Configure apache
 
 *mod_rewrite* and *mod_proxy* must be installed
