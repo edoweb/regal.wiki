@@ -1,4 +1,8 @@
-Required: *apache2 with proxy and rewrite module, maven3, git*!
+*Please handle with care! For developers only.*
+
+h1. Required
+ 
+p. *apache2 with proxy and rewrite module, maven3, git*!
 
 
 h2. Download
