@@ -1,14 +1,26 @@
-The regal-api provides a RESTful interface to the storage system - currently "fedora commons":http://www.fedora-commons.org/documentation/3.0/userdocs/. The regal-api uses "typed nodes" which are related via hasPart, isPartOf relationships. Each node contains a data and a "metadata":https://github.com/edoweb/regal/wiki/Metadata stream. Nodes as well as types are connected to certain transformation services which provide on-the-fly access to different representations of the nodes data and metadata. 
+h1. About
 
-h1. Types
+The regal-api provides a RESTful interface to the storage system - currently "fedora commons":http://www.fedora-commons.org/documentation/3.0/userdocs/. The api works on "typed nodes" that are connected via relationships such as "hasPart", "isPartOf". Each node contains data, and "metadata":https://github.com/edoweb/regal/wiki/Metadata. Nodes as well as types are connected to certain transformation services which provide on-the-fly access to different representations of the nodes data and metadata. 
+
+h1. Basic concepts
+
+h2. Types
 
 A node must have one of the following types
 
 bc.. monograph, ejournal, volume, webpage, version, file, supplement, article, issue
 
-h1. Create
+h2. Relations
 
-h2. Create object or object part
+The following relationships are supported 
+
+bc.. hasPart, isPartOf
+
+h1. Operations
+
+h2. Create
+
+h3. Create object or object part
 
 bc.. PUT/POST http://localhost/resources/edoweb:uuid
 
@@ -20,7 +32,7 @@ curl -i -u user:password -XPUT http://localhost/resources/edoweb:1234 -d '{"type
 curl -i -u user:password -XPUT http://localhost/resources/edoweb:2345 -d '{"type":"ejournal"}' -H "Content-Type:application/json";echo
 curl -i -u user:password -XPUT http://localhost/resources/edoweb:3456 -d '{"type":"ejournalVolume","parentPid":"edoweb:2345"}' -H "Content-Type:application/json";echo
 
-h3. Variant (deprecated)
+h4. Variant (deprecated)
 
 bc.. PUT/POST http://localhost/<monograph | ejournal | webpage>/edoweb:uuid
 PUT/POST http://localhost/<monograph | ejournal | webpage>/edoweb:uuid/< webpageVersion | ejournalVolume>
@@ -31,7 +43,7 @@ curl -i -u user:password -XPUT http://localhost/ejournal/edoweb:2345 ;echo
 curl -i -u user:password -XPUT http://localhost/ejournal/edoweb:2345/ejournalVolume/edoweb:3456 ;echo
 
 
-h2. Create/Update descriptive metadata
+h3. Create/Update descriptive metadata
 
 bc.. PUT http://localhost/resources/edoweb:uuid/metadata
 
@@ -39,7 +51,7 @@ bc.. Example
 curl -u user:password -XPUT  http://localhost/resources/edoweb:1234/metadata -d "<http://localhost/resources/edoweb:1234> <http://purl.org/dc/elements/1.1/creator> <http://d-nb.info/gnd/118696432> .";echo
 
 
-h2. Create/Update data
+h3. Create/Update data
 
 bc.. PUT http://localhost/resources/edoweb:uuid/data
 
@@ -49,9 +61,9 @@ bc.. Example
 curl -i -u user:password -XPUT http://localhost/resources/edoweb:1234/data --form "data=@test.pdf" --form "type=application/pdf" -H "Content-Type:multipart/mixed";echo
 
 
-h1. Read
+h2. Read
 
-h2. Read an aggregation
+h3. Read an aggregation
 
 bc.. GET http://localhost/resources/edoweb:uuid
 --> 303
@@ -118,7 +130,7 @@ hasPart":["http://localhost/resources/edoweb:4590963","http://localhost/resource
 "year":"2012"
 }
 
-h2. Read descriptive metadata
+h3. Read descriptive metadata
 
 bc.. GET http://localhost/resources/edoweb:uuid/metadata
 --> 307 http://localhost/fedora/objects/edoweb:uuid/datastream/metadata/content
@@ -159,7 +171,7 @@ Transfer-Encoding: chunked
 
 
 
-h2. Read data
+h3. Read data
 
 bc.. GET http://localhost/resources/edoweb:uuid/data
 -->307
@@ -195,51 +207,51 @@ Transfer-Encoding: chunked
 
 {"list":["edoweb:4590963","edoweb:4590964","edoweb:4590967","edoweb:4590968","edoweb:4590971","edoweb:4590972"]}
 
-h1. Delete
+h2. Delete
 
-h2. Delete all objects
+h3. Delete all objects
 
 bc.. DELETE http://localhost/resources/
 
-h2. Delete all objects of certain type
+h3. Delete all objects of certain type
 
 bc.. DELETE http://localhost/<monograph|ejournal|webpage>
 DELETE http://localhost/<monograph|ejournal|webpage>/edoweb:pid/<ejournalVolume | webpageVersion>
 
-h2. Delete object of object part
+h3. Delete object of object part
 
 bc.. DELETE http://localhost/resources/edoweb:uuid
 
-h2. Delete data
+h3. Delete data
 
 bc.. DELETE http://localhost/resources/edoweb:uuid/data
 
-h2. Delete metadata
+h3. Delete metadata
 
 bc.. DELETE http://localhost/resources/edoweb:uuid/metadata
 
-h1. Utility Functions
+h2. Utility Functions
 
-h2. Index in elastic search
+h3. Index in elastic search
 
 bc.. POST http://localhost/utils/index/uuid
 
-h2. Publish via OAI-PMH
+h3. Publish via OAI-PMH
 
 bc.. POST http://localhost/utils/makeOaiSet/uuid
 
-h2. Profiling
+h3. Profiling
 
 bc.. GET http://localhost/utils/profile
 
-h2. Transform metdata to oai_dc
+h3. Transform metdata to oai_dc
 
 bc.. POST http://localhost/utils/oaidc/uuid
 
-h2. Transform metadata to xEpicur
+h3. Transform metadata to xEpicur
 
 bc.. POST http://localhost/utils/epicur/uuid
 
-h2. Extract text from pdf (pdfbox)
+h3. Extract text from pdf (pdfbox)
 
 bc.. POST http://localhost/utils/ocr/uuid
