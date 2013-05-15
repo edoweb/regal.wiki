@@ -31,21 +31,28 @@ bc.. mkdir /opt/regal
 chmod u+x install.sh
 ./install.sh
 
-p. Make html readable for apache user
+p. Make html readable for apache user. Please refer to the manual of your linux distribution.
 
 bc.. chown -R www-data /opt/regal/html
 
-p. Link apache to site.conf
+p. Link /opt/regal/conf/site.conf to your apache configuration . Please refer to the manual of your linux distribution.
 
-A sample config is provided in /opt/regal/conf/site.conf. 
+bc.. ln -s /opt/regal/conf/site.conf /etc/apache2/vhosts/regal.conf
+
+or something like
 
 bc.. echo "Include /opt/regal/conf/site.conf" >> /etc/apache2/apache2.conf
 /etc/init.d/apache2 restart
 
 p. Manual Test
 
+p. Create an object
 bc.. curl -i -u user:password -XPUT http://localhost/resources/test:1234 -d '{"type":"monograph"}' -H "Content-Type:application/json";echo
+
+p. Upload a test file
 curl -i -u user:password -XPUT http://localhost/resources/test:1234/data --form "data=@test.pdf" --form "type=application/pdf" -H "Content-Type:multipart/mixed";echo
+
+p. Index the test object
 curl -i -u user:password -XPOST http://localhost/utils/index/test:1234
 
 p. Integration Test
