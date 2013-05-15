@@ -4,7 +4,7 @@ The regal-api provides a RESTful interface to the storage system - currently "fe
 
 h1. Basic concepts
 
-In general the regal-api supports the common HTTP-Methods on each object part. Clients can create new objects by PUTting a "namespaced:UUID";https://github.com/edoweb/regal/wiki/Api#namespaces and a type to the api. The api will response with a HTTP 200, if the creation was successful. The data and metadata of an object can be accessed through /data, and /metadata. 
+In general the regal-api supports the common HTTP-Methods on each object part. Clients can create new objects by PUTting a "namespaced:UUID":https://github.com/edoweb/regal/wiki/Api#namespaces and a type to the api. The api will response with a HTTP 200, if the creation was successful. The data and metadata of an object can be accessed through /data, and /metadata. 
 
 h2. Types
 
