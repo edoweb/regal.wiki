@@ -16,11 +16,12 @@ h2. Relations
 
 The following relationships are supported 
 
+bc.. hasPart, isPartOf
+
 h2. Namespaces
 
 The regal-api requires and uses namespaces. Each object is in a certain namespace. Namespaces are explicitly defined by the client as a colon separated prefix, e.g. edoweb:40fd0608-09b0-4917-80e6-135270cf388e.
 
-bc.. hasPart, isPartOf
 
 h1. Operations
 
