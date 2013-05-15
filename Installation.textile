@@ -29,7 +29,10 @@ SET=doc-type:report
 
 h2. Execute
 
-bc.. mkdir /opt/regal
+p. Please create the target dir and give it to your user *don't execute the script as root or sudo*
+
+bc.. sudo mkdir /opt/regal
+sudo chown -R user /opt/regal
 chmod u+x install.sh
 ./install.sh
 
@@ -53,8 +56,11 @@ bc.. ln -s /opt/regal/conf/site.conf /etc/apache2/vhosts.d/regal.conf
 
 p. or something like
 
-bc.. echo "Include /opt/regal/conf/site.conf" >> /etc/apache2/apache2.conf
-/etc/init.d/apache2 restart
+bc.. sudo echo "Include /opt/regal/conf/site.conf" >> /etc/apache2/apache2.conf
+
+p. *Restart*!
+
+bc.. sudo /etc/init.d/apache2 restart
 
 h2. Manual Test
 
