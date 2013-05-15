@@ -46,10 +46,10 @@ h3. Create object or object part
 
 bc.. PUT/POST http://localhost/resources/edoweb:uuid
 
+p. with t = "type":https://github.com/edoweb/regal/wiki/api#types
+
 bc..  REQUEST application/json
 { "type" : "t" , "parentPid" : "edoweb:uuid" }
-
-p. With t = "type":https://github.com/edoweb/regal/wiki/api#types
 
 bc.. Example
 curl -i -u user:password -XPUT http://localhost/resources/edoweb:1234 -d '{"type":"monograph"}' -H "Content-Type:application/json";echo
@@ -195,8 +195,9 @@ bc..  curl -i -L -XGET http://localhost/monograph/edoweb:testMonograph/data > da
 
 h2. List objects of certain type
 
+p. with t = "type":https://github.com/edoweb/regal/wiki/api#types
+
 bc.. GET http://localhost/t/
-p. With t = "type":https://github.com/edoweb/regal/wiki/api#types
 
 bc.. RESPONSE
 { "list":["edoweb:uuid" , "edoweb:uuid" , ...] }
@@ -229,8 +230,10 @@ bc.. DELETE http://localhost/resources/
 
 h3. Delete all objects of certain type
 
-bc.. DELETE http://localhost/t
 p. With t = "type":https://github.com/edoweb/regal/wiki/api#types
+
+bc.. DELETE http://localhost/t
+
 
 h3. Delete object of object part
 
