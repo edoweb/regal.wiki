@@ -1,4 +1,4 @@
-*Please handle with care! For developers only.*
+*Please handle with care. For developers only.*
 
 h2. Required
  
