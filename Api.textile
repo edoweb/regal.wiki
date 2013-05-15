@@ -4,7 +4,7 @@ The regal-api provides a RESTful interface to the storage system - currently "fe
 
 h1. Basic concepts
 
-In general the regal-api supports the common HTTP-Methods on each object part. Clients can create new objects by PUTting a "namespaced:UUID":https://github.com/edoweb/regal/wiki/Api#namespaces and a "type":https://github.com/edoweb/regal/wiki/Api#types to the api. The api will response with a HTTP 200, if the creation was successful. The data and metadata of an object can be accessed through /data, and /metadata. A GET to the actual resource will result in a 303 redirect to /about. The /about part of an object can not be manipulated. It just gives an aggregated view on the object and its parts. In general you can put any data or metadata to a node. Though only a small set of formats is supported by Regal. For example for pdfs a dynamically fulltext extraction can be accessed through /fulltext. If want to use the out of the box /oai-pmh provider, please consider to use the following "metadata":https://github.com/edoweb/regal/wiki/metadata scheme.  
+In general the regal-api supports the common HTTP-Methods on each object part. Clients can create new objects by PUTting a "namespaced:UUID":https://github.com/edoweb/regal/wiki/Api#namespaces and a "type":https://github.com/edoweb/regal/wiki/Api#types to the api. The api will response with a HTTP 200, if the creation was successful. The data and metadata of an object can be accessed through /data, and /metadata. A GET to the actual resource will result in a 303 redirect to /about. The /about part of an object can not be manipulated. It just gives an aggregated view on the object and its parts. Though only a small set of formats is "fully supported":https://github.com/edoweb/regal/wiki/Api#formats by Regal, you are free to put any kind of /data or /metadata to a node.
 
 h2. Types
 
@@ -21,6 +21,11 @@ bc.. hasPart, isPartOf
 h2. Namespaces
 
 The regal-api requires and uses namespaces. Each object is in a certain namespace. Namespaces are explicitly defined by the client as a colon separated prefix, e.g. edoweb:40fd0608-09b0-4917-80e6-135270cf388e.
+
+h2. Formats
+
+Regal supports pdf, zip and warc files with additional services, such as fulltext-extraction, technical metadata "etc":https://github.com/edoweb/regal/wiki/roadmap.
+Regal reuses a set of "rdf-properties":https://github.com/edoweb/regal/wiki/metadata and supports it with metadata transformations to oai_dc and "other formats":https://github.com/edoweb/regal/wiki/roadmap.
 
 
 h1. Operations
