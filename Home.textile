@@ -9,3 +9,5 @@ Regal - repository and graph-based api for library data
 "Architecture":https://github.com/edoweb/regal/wiki/architecture
 
 "Metadata":https://github.com/edoweb/regal/wiki/metadata
+
+"Build":https://github.com/edoweb/regal/wiki/build
