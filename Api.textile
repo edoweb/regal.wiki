@@ -1,10 +1,10 @@
 h1. About
 
-The regal-api provides a RESTful interface to the storage system - currently "fedora commons":http://www.fedora-commons.org/documentation/3.0/userdocs/. The api works on "typed nodes" that are connected via relationships such as "hasPart", "isPartOf". Each node contains data, and "metadata":https://github.com/edoweb/regal/wiki/Metadata. Nodes as well as types are connected to certain transformation services which provide on-the-fly access to different representations of the nodes data and metadata. 
+The regal-api provides a RESTful interface to the storage system - currently "fedora commons":http://www.fedora-commons.org/documentation/3.0/userdocs/. The api works on "typed":https://github.com/edoweb/regal/wiki/Api#types nodes that are connected via "relationships":https://github.com/edoweb/regal/wiki/Api#relations such as "hasPart", "isPartOf". Each node contains data, and "metadata":https://github.com/edoweb/regal/wiki/Metadata. Nodes as well as types are connected to certain transformation services which provide on-the-fly access to different representations of the nodes data and metadata. 
 
 h1. Basic concepts
 
-In general the regal-api supports the common HTTP-Methods on each object part. Clients can create new objects by PUTting a "namespaced:UUID":https://github.com/edoweb/regal/wiki/Api#namespaces and a type to the api. The api will response with a HTTP 200, if the creation was successful. The data and metadata of an object can be accessed through /data, and /metadata. 
+In general the regal-api supports the common HTTP-Methods on each object part. Clients can create new objects by PUTting a "namespaced:UUID":https://github.com/edoweb/regal/wiki/Api#namespaces and a "type":https://github.com/edoweb/regal/wiki/Api#types to the api. The api will response with a HTTP 200, if the creation was successful. The data and metadata of an object can be accessed through /data, and /metadata. 
 
 h2. Types
 
