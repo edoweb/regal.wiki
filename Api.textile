@@ -4,15 +4,21 @@ The regal-api provides a RESTful interface to the storage system - currently "fe
 
 h1. Basic concepts
 
+In general the regal-api supports the common HTTP-Methods on each object part. Clients can create new objects by PUTting a "namespaced:UUID";https://github.com/edoweb/regal/wiki/Api#namespaces and a type to the api. The api will response with a HTTP 200, if the creation was successful. The data and metadata of an object can be accessed through /data, and /metadata. 
+
 h2. Types
 
 A node must have one of the following types
 
-bc.. monograph, ejournal, volume, webpage, version, file, supplement, article, issue
+bc.. monograph, journal, volume, webpage, version, file, supplement, article, issue
 
 h2. Relations
 
 The following relationships are supported 
+
+h2. Namespaces
+
+The regal-api requires and uses namespaces. Each object is in a certain namespace. Namespaces are explicitly defined by the client as a colon separated prefix, e.g. edoweb:40fd0608-09b0-4917-80e6-135270cf388e.
 
 bc.. hasPart, isPartOf
 
