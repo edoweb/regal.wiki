@@ -1,1 +1,11 @@
 !https://raw.github.com/edoweb/regal/gh-pages/img/logo.png!
+
+Regal - repository and graph-based api for library data
+
+"Installation":https://github.com/edoweb/regal/wiki/installation
+
+"API":https://github.com/edoweb/regal/wiki/api
+
+"Architecture":https://github.com/edoweb/regal/wiki/architecture
+
+"Metadata":https://github.com/edoweb/regal/wiki/metadata
