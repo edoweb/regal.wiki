@@ -47,22 +47,14 @@ h3. Create object or object part
 bc.. PUT/POST http://localhost/resources/edoweb:uuid
 
 bc..  REQUEST application/json
-{ "type" : "aValidType" , "parentPid" : "edoweb:uuid" }
+{ "type" : "t" , "parentPid" : "edoweb:uuid" }
+
+p. With t = "type":https://github.com/edoweb/regal/wiki/api#types
 
 bc.. Example
 curl -i -u user:password -XPUT http://localhost/resources/edoweb:1234 -d '{"type":"monograph"}' -H "Content-Type:application/json";echo
-curl -i -u user:password -XPUT http://localhost/resources/edoweb:2345 -d '{"type":"ejournal"}' -H "Content-Type:application/json";echo
-curl -i -u user:password -XPUT http://localhost/resources/edoweb:3456 -d '{"type":"ejournalVolume","parentPid":"edoweb:2345"}' -H "Content-Type:application/json";echo
-
-h4. Variant (deprecated)
-
-bc.. PUT/POST http://localhost/<monograph | ejournal | webpage>/edoweb:uuid
-PUT/POST http://localhost/<monograph | ejournal | webpage>/edoweb:uuid/< webpageVersion | ejournalVolume>
-
-bc.. Example
-curl -i -u user:password -XPUT http://localhost/monograph/edoweb:1234 ;echo
-curl -i -u user:password -XPUT http://localhost/ejournal/edoweb:2345 ;echo
-curl -i -u user:password -XPUT http://localhost/ejournal/edoweb:2345/ejournalVolume/edoweb:3456 ;echo
+curl -i -u user:password -XPUT http://localhost/resources/edoweb:2345 -d '{"type":"journal"}' -H "Content-Type:application/json";echo
+curl -i -u user:password -XPUT http://localhost/resources/edoweb:3456 -d '{"type":"volume","parentPid":"edoweb:2345"}' -H "Content-Type:application/json";echo
 
 
 h3. Create/Update descriptive metadata
@@ -203,14 +195,14 @@ bc..  curl -i -L -XGET http://localhost/monograph/edoweb:testMonograph/data > da
 
 h2. List objects of certain type
 
-bc.. GET http://localhost/<monograph|ejournal|webpage>/
-GET|http://localhost/<monograph|ejournal|webpage>/edoweb:uuid/<ejournalVolume|webpageVersion>/
+bc.. GET http://localhost/t/
+p. With t = "type":https://github.com/edoweb/regal/wiki/api#types
 
 bc.. RESPONSE
 { "list":["edoweb:uuid" , "edoweb:uuid" , ...] }
 
 bc.. Example
-jan@firefly:/opt/edoweb/edoweb2$ curl -i -L http://localhost/ejournal/;echo
+jan@firefly:/opt/edoweb/edoweb2$ curl -i -L http://localhost/journal/;echo
 HTTP/1.1 200 OK
 Date: Fri, 12 Apr 2013 05:37:47 GMT
 Server: Apache-Coyote/1.1
@@ -220,7 +212,7 @@ Transfer-Encoding: chunked
 {"list":["edoweb:4676380","edoweb:4209115","edoweb:3196432","edoweb:4681135","edoweb:2505584","edoweb:4243583","edoweb:4243702","edoweb:4342747","edoweb:4342764","edoweb:4342866","edoweb:4342874","edoweb:4342893","edoweb:4342907","edoweb:4342921","edoweb:4342932","edoweb:4342935","edoweb:4342834","edoweb:2470307","edoweb:4243401","edoweb:4342821","edoweb:3237397","edoweb:4221188","edoweb:4243737","edoweb:4243766","edoweb:3234833","edoweb:4245296","edoweb:2505741","edoweb:4243612","edoweb:4245262","edoweb:4245310","edoweb:4243659","edoweb:3237647","edoweb:3247922","edoweb:4243667","edoweb:4245081","edoweb:4245046","edoweb:4245151","edoweb:4245186","edoweb:4245116","edoweb:4245224","edoweb:4334876","edoweb:4334950","edoweb:4334987","edoweb:4335038","edoweb:4342257","edoweb:4342299","edoweb:2686197","edoweb:3237563","edoweb:4000812","edoweb:4590960","edoweb:2470502","edoweb:4243387","edoweb:4342929","edoweb:4245273","edoweb:4436887","edoweb:4585093","edoweb:3687405","edoweb:4956475","edoweb:4686354","edoweb:4686398","edoweb:4686465","edoweb:4915690","edoweb:4966695","edoweb:4310334","edoweb:2470556","edoweb:3273325"]}
 
 bc.. Example
-jan@firefly:/opt/edoweb/edoweb2$ curl -i -L http://localhost/ejournal/edoweb:4590960/volume/;echo
+jan@firefly:/opt/edoweb/edoweb2$ curl -i -L http://localhost/journal/edoweb:4590960/volume/;echo
 HTTP/1.1 200 OK
 Date: Fri, 12 Apr 2013 05:38:28 GMT
 Server: Apache-Coyote/1.1
@@ -237,8 +229,8 @@ bc.. DELETE http://localhost/resources/
 
 h3. Delete all objects of certain type
 
-bc.. DELETE http://localhost/<monograph|ejournal|webpage>
-DELETE http://localhost/<monograph|ejournal|webpage>/edoweb:pid/<ejournalVolume | webpageVersion>
+bc.. DELETE http://localhost/t
+p. With t = "type":https://github.com/edoweb/regal/wiki/api#types
 
 h3. Delete object of object part
 
