@@ -39,7 +39,7 @@ p. Link /opt/regal/conf/site.conf to your apache configuration . Please refer to
 
 bc.. ln -s /opt/regal/conf/site.conf /etc/apache2/vhosts/regal.conf
 
-or something like
+p. or something like
 
 bc.. echo "Include /opt/regal/conf/site.conf" >> /etc/apache2/apache2.conf
 /etc/init.d/apache2 restart
@@ -47,12 +47,15 @@ bc.. echo "Include /opt/regal/conf/site.conf" >> /etc/apache2/apache2.conf
 p. Manual Test
 
 p. Create an object
+
 bc.. curl -i -u user:password -XPUT http://localhost/resources/test:1234 -d '{"type":"monograph"}' -H "Content-Type:application/json";echo
 
 p. Upload a test file
+
 curl -i -u user:password -XPUT http://localhost/resources/test:1234/data --form "data=@test.pdf" --form "type=application/pdf" -H "Content-Type:multipart/mixed";echo
 
 p. Index the test object
+
 curl -i -u user:password -XPOST http://localhost/utils/index/test:1234
 
 p. Integration Test
