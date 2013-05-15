@@ -80,7 +80,14 @@ bc.. curl -i -u user:password -XPOST http://localhost/utils/index/test:1234
 h2. Integration Test
 
 bc.. cd /opt/regal/src/regal-tests
-mvn test
+
+p. Edit user and password
+ 
+bc.. emacs src/test/resources/test.properties
+
+p. *run*
+
+bc.. mvn test
 
 p. Finished ?!
 Navigate your browser to http://localhost
