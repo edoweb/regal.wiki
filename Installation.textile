@@ -44,7 +44,7 @@ p. or something like
 bc.. echo "Include /opt/regal/conf/site.conf" >> /etc/apache2/apache2.conf
 /etc/init.d/apache2 restart
 
-p. Manual Test
+h2. Manual Test
 
 p. Create an object
 
@@ -52,13 +52,13 @@ bc.. curl -i -u user:password -XPUT http://localhost/resources/test:1234 -d '{"t
 
 p. Upload a test file
 
-curl -i -u user:password -XPUT http://localhost/resources/test:1234/data --form "data=@test.pdf" --form "type=application/pdf" -H "Content-Type:multipart/mixed";echo
+bc.. curl -i -u user:password -XPUT http://localhost/resources/test:1234/data --form "data=@test.pdf" --form "type=application/pdf" -H "Content-Type:multipart/mixed";echo
 
 p. Index the test object
 
-curl -i -u user:password -XPOST http://localhost/utils/index/test:1234
+bc.. curl -i -u user:password -XPOST http://localhost/utils/index/test:1234
 
-p. Integration Test
+h2. Integration Test
 
 bc.. cd /opt/regal/src/regal-tests
 mvn test
