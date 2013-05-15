@@ -4,8 +4,9 @@ Download "installer.tar.gz":https://raw.github.com/edoweb/edoweb2/master/install
 
 Uncompress
 
-bc.. tar -xzf installer.tar.gz
-cd installer
+bc.. wget https://raw.github.com/edoweb/edoweb2/master/installer.tar.gz 
+tar -xzf installer.tar.gz
+cd regal-installer
 
 p. Edit variables.sh as you need e.g.
 
