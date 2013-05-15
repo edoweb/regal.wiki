@@ -1,0 +1,19 @@
+
+
+h1. Build
+
+bc.. mvn clean install 
+
+h2. Api
+
+bc.. cd api
+mvn clean install war:war
+
+h2. Syncer
+
+bc.. cd edoweb-sync
+mvn assembly:assembly
+
+h1. Test
+
+Please "install Regal":https://github.com/edoweb/regal/wiki/installation before run regal-tests.
