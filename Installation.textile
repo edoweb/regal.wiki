@@ -1,5 +1,6 @@
 Required: *apache2 with proxy and rewrite module, maven3, git*!
 
+
 h2. Download
 
 Download "installer.tar.gz":https://raw.github.com/edoweb/edoweb2/master/installer.tar.gz
@@ -10,7 +11,7 @@ cd regal-installer
 
 h2. Edit 
 
-p. Edit variables.sh as you need e.g.
+p. Edit variables.sh as you need e.g. 
 
 bc.. ARCHIVE_HOME=/opt/regal
 SERVER=localhost
