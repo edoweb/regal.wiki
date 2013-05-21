@@ -41,6 +41,8 @@ sudo chown -R user /opt/regal
 chmod u+x install.sh
 ./install.sh
 
+*The install script will download many maven artifacts. This will take some time.*
+
 h2.  Make html readable 
 
 p. Please refer to the manual of your linux distribution.
