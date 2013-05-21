@@ -7,9 +7,9 @@ p. apache2 with proxy and rewrite module, maven3, git!
 
 h2. Download
 
-Download "installer.tar.gz":https://raw.github.com/edoweb/edoweb2/master/installer.tar.gz
+Download "installer.tar.gz":https://raw.github.com/edoweb/regal/master/installer.tar.gz
 
-bc.. wget https://raw.github.com/edoweb/edoweb2/master/installer.tar.gz 
+bc.. wget https://raw.github.com/edoweb/regal/master/installer.tar.gz 
 tar -xzf installer.tar.gz
 cd regal-installer
 
