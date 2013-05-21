@@ -57,6 +57,8 @@ h2. Configure apache
 
 *mod_rewrite* and *mod_proxy* must be installed
 
+bc.. a2enmod rewrite proxy
+
 p. Link /opt/regal/conf/site.conf to your apache configuration . Please refer to the manual of your linux distribution.
 
 bc.. ln -s /opt/regal/conf/site.conf /etc/apache2/vhosts.d/regal.conf
