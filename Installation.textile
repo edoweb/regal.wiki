@@ -9,8 +9,8 @@ h2. Download
 
 Download "installer.tar.gz":https://raw.github.com/edoweb/regal/master/installer.tar.gz
 
-bc.. wget https://raw.github.com/edoweb/regal/master/installer.tar.gz 
-tar -xzf installer.tar.gz
+bc.. wget https://raw.github.com/edoweb/regal/master/regal-installer.tar.gz 
+tar -xzf regal-installer.tar.gz
 cd regal-installer
 
 h2. Edit 
@@ -19,18 +19,12 @@ p. Edit variables.sh as you need e.g.
 
 bc.. ARCHIVE_HOME=/opt/regal
 SERVER=localhost
-ARCHIVE_USER=user
-ARCHIVE_PASSWORD=password
-EMAIL=schnasse@hbz-nrw.de
-
+ARCHIVE_USER=admin
+ARCHIVE_PASSWORD=admin
+EMAIL=admin@localhost
 TOMCAT_PORT=8080
 ELASTICSEARCH_PORT=9200
 
-# Only needed when you want to mirror from a supported system (edoweb|ellinet|dipp)
-PREFIX=edoweb
-DOWNLOAD=http://klio.hbz-nrw.de:1801
-OAI=http://klio.hbz-nrw.de:1801/edowebOAI
-SET=doc-type:report
 
 h2. Execute
 
@@ -108,3 +102,8 @@ h2. Update
 
 bc.. cd /opt/regal/bin
 ./install.sh -u 
+
+h2. Syncer Extensions
+
+bc.. cd /opt/regal/bin
+./install.sh -ext /opt/regal/edoweb-sync/src/main/resources/edoweb.conf
