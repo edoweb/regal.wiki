@@ -1,3 +1,3 @@
-Regal is a repository and graph-based api for library data. Regal consists of two main components regal-api and regal-sync. 
-The regal-api provides a unified webfriendly endpoint to all Regal functions.
-The regal-sync provides a framework for synchronising digital content to regal using the oai-pmh protocol.
+Regal is a repository and graph-based api for library data. Regal consists of two main components regal-api and regal-sync. The regal-api provides a unified webfriendly endpoint to all Regal functions. The regal-sync provides a framework for mirroring digital content to Regal using the oai-pmh protocol.
+
+Read more: "Architecture":https://github.com/edoweb/regal/wiki/architecture , "API":https://github.com/edoweb/regal/wiki/api
