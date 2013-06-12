@@ -81,68 +81,86 @@ h3. Read an aggregation
 
 bc.. GET http://localhost/resources/edoweb:uuid
 --> 303
-http://localhost:resources/edoweb:uuid/about
+http://localhost:resources/edoweb:uuid.rdf
+http://localhost:resources/edoweb:uuid.json
+http://localhost:resources/edoweb:uuid.html
 
-bc.. RESPONSE application/json, application/xml ,text/html
+bc.. RESPONSE application/json, application/rdf+xml ,text/html
 
-Digitool Metadata
 
-Lobid Metadata
-
-Links
 
 bc.. Example
-curl -i -L http://localhost/resources/edoweb:4590960
+curl -i -L http://localhost/resources/edoweb:4590960 -H"accept:application/rdf+xml"
 HTTP/1.1 303 See Other
-Date: Fri, 12 Apr 2013 05:33:05 GMT
+Date: Wed, 12 Jun 2013 07:18:26 GMT
 Server: Apache-Coyote/1.1
-Location: /resources/edoweb:4590960/about
-Content-Type: application/json
+Location: http://localhost/api/../resource/edoweb:4590960.rdf
+accept: application/rdf+xml
+Content-Type: application/rdf+xml
 Content-Length: 0
 
 HTTP/1.1 200 OK
-Date: Fri, 12 Apr 2013 05:33:05 GMT
+Date: Wed, 12 Jun 2013 07:18:28 GMT
 Server: Apache-Coyote/1.1
-Content-Type: application/json
+Last-Modified: Tue, 11 Jun 2013 07:33:34 GMT
+Content-Type: application/rdf+xml
 Transfer-Encoding: chunked
 
-{
-"alephid":"HT017246115",
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
 
-"cacheUrl":"http://localhost/edobase/4590960",
+<rdf:Description rdf:about="edoweb:4590960">
+	<exemplar xmlns="http://purl.org/vocab/frbr/core#" rdf:resource="http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack"/>
+	<creator xmlns="http://purl.org/dc/elements/1.1/" rdf:resource="http://d-nb.info/gnd/1023072823"/>
+	<isPrimaryTopicOf xmlns="http://xmlns.com/foaf/0.1/" rdf:resource="http://193.30.112.134/F/?func=find-c&amp;ccl_term=IDN%3DHT017246115"/>
+	<P1004 xmlns="http://iflastandards.info/ns/isbd/elements/">Konzepte für ein erfolgreiches Standortmarketing am Beispiel von der Nordstad in Luxemburg</P1004>
+	<rdf:type rdf:resource="http://purl.org/dc/terms/BibliographicResource"/>
+	<rdf:type rdf:resource="http://purl.org/ontology/bibo/Book"/>
+	<rdf:type rdf:resource="http://purl.org/vocab/frbr/core#Manifestation"/>
+	<issued xmlns="http://purl.org/dc/terms/">2012</issued>
+	<P1016 xmlns="http://iflastandards.info/ns/isbd/elements/">Kaiserslautern</P1016>
+	<language xmlns="http://purl.org/dc/terms/" rdf:resource="http://id.loc.gov/vocabulary/iso639-2/deu"/>
+</rdf:Description>
 
-"creator":"Brack, Carole",
+<rdf:Description rdf:about="http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack">
+	<label xmlns="http://purl.org/ontology/daia/">ARB 095/12-Brack</label>
+	<owner xmlns="http://purl.org/vocab/frbr/core#" rdf:resource="http://lobid.org/organisation/DE-386-02"/>
+	<exemplarOf xmlns="http://purl.org/vocab/frbr/core#" rdf:resource="edoweb:4590960"/>
+	<rdf:type rdf:resource="http://purl.org/vocab/frbr/core#Item"/>
+</rdf:Description>
 
-"culturegraphUrl":"http://www.culturegraph.org/about/HT017246115",
+<rdf:Description rdf:about="edoweb:4590960">
+	<isLike xmlns="http://www.umbel.org/specifications/vocabulary#" rdf:resource="http://lobid.org/resource/HT017246115"/>
+	<similarTo xmlns="http://www.openarchives.org/ore/terms/" rdf:resource="http://klio.hbz-nrw.de:1801/webclient/MetadataManager?pid=4590960"/>
+	<similarTo xmlns="http://www.openarchives.org/ore/terms/" rdf:resource="http://lobid.org/resource/HT017246115"/>
+	<similarTo xmlns="http://www.openarchives.org/ore/terms/" rdf:resource="http://193.30.112.134/F/?func=find-c&amp;ccl_term=IDN%3DHT017246115"/>
+	<similarTo xmlns="http://www.openarchives.org/ore/terms/" rdf:resource="http://localhost/edowebbase/4590960"/>
+</rdf:Description>
 
-"description":["Kaiserslautern, Techn. Univ., Bachelorarbeit 2012","Konzepte für ein erfolgreiches Standortmarketing am Beispiel von der Nordstad in Luxemburg"],
+<rdf:Description rdf:about="edoweb:4590960.rdf">
+	<describes xmlns="http://www.openarchives.org/ore/terms/" rdf:resource="edoweb:4590960"/>
+	<modified xmlns="http://purl.org/dc/terms/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2013-06-11T09:33:34.206+02:00</modified>
+	<creator xmlns="http://purl.org/dc/terms/" rdf:resource="https://github.com/edoweb/regal/"/>
+</rdf:Description>
 
-"digitoolUrl":"http://klio.hbz-nrw.de:1801/webclient/MetadataManager?pid=4590960",
-
-"fedoraUrl":"http://localhost/fedora/objects/edoweb:4590960","
-
-hasPart":["http://localhost/resources/edoweb:4590963","http://localhost/resources/edoweb:4590964","http://localhost/resources/edoweb:4590967","http://localhost/resources/edoweb:4590968","http://localhost/resources/edoweb:4590971","http://localhost/resources/edoweb:4590972"],
-
-"hasPartName":["JBl 1_2002_Seite 1-14","JBl 1_2002_Seite 1-14","JBl 2_2002_Seite 15-46","JBl 2_2002_Seite 15-46","JBl 3_2002_Seite 47-50","JBl 3_2002_Seite 47-50"],
-
-"identifier":"edoweb:4590960","language":"ger",
-
-"lobidUrl":"http://www.lobid.org/resource/HT017246115",
-
-"predicates":[{"value":{"@type":"xs:string","$":"http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack"}},{"value":{"@type":"xs:string","$":"http://d-nb.info/gnd/1023072823"}},{"value":{"@type":"xs:string","$":"http://193.30.112.134/F/?func=find-c&ccl_term=IDN%3DHT017246115"}},{"value":{"@type":"xs:string","$":"Konzepte für ein erfolgreiches Standortmarketing am Beispiel von der Nordstad in Luxemburg"}},{"value":{"@type":"xs:string","$":"http://purl.org/dc/terms/BibliographicResource"}},{"value":{"@type":"xs:string","$":"http://purl.org/ontology/bibo/Book"}},{"value":{"@type":"xs:string","$":"http://purl.org/vocab/frbr/core#Manifestation"}},{"value":{"@type":"xs:string","$":"2012"}},{"value":{"@type":"xs:string","$":"Kaiserslautern"}},{"value":{"@type":"xs:string","$":"http://id.loc.gov/vocabulary/iso639-2/deu"}},{"value":{"@type":"xs:string","$":"ARB 095/12-Brack"}},{"value":{"@type":"xs:string","$":"http://lobid.org/organisation/DE-386-02"}},{"value":{"@type":"xs:string","$":"http://lobid.org/resource/HT017246115"}},{"value":{"@type":"xs:string","$":"http://purl.org/vocab/frbr/core#Item"}}],
-
-"risearchUrl":"http://localhost/fedora/risearch?type=triples&lang=spo&format=RDF/XML&query=%3Cinfo:fedora/edoweb:4590960%3E%20*%20*",
-
-"title":"Konzepte für ein erfolgreiches Standortmarketing am Beispiel von der Nordstad in Luxemburg",
-
-"type":"contentType:ejournal",
-
-"uri":"http://localhost/resources/edoweb:4590960",
-
-"verbundUrl":"http://193.30.112.134/F/?func=find-c&ccl_term=IDN%3DHT017246115",
-
-"year":"2012"
-}
+<rdf:Description rdf:about="edoweb:4590960">
+	<isDescribedBy xmlns="http://www.openarchives.org/ore/terms/" rdf:resource="edoweb:4590960.rdf"/>
+	<similarTo xmlns="http://www.openarchives.org/ore/terms/" rdf:resource="http://localhost/fedora/objects/edoweb:4590960"/>
+	<contentType xmlns="http://hbz-nrw.de/regal#" rdf:resource="http://hbz-nrw.de/regal#contentType"/>
+	<aggregates xmlns="http://www.openarchives.org/ore/terms/" rdf:resource="edoweb:4590963"/>
+	<hasPart xmlns="http://purl.org/dc/terms/" rdf:resource="edoweb:4590963"/>
+	<aggregates xmlns="http://www.openarchives.org/ore/terms/" rdf:resource="edoweb:4590964"/>
+	<hasPart xmlns="http://purl.org/dc/terms/" rdf:resource="edoweb:4590964"/>
+	<aggregates xmlns="http://www.openarchives.org/ore/terms/" rdf:resource="edoweb:4590967"/>
+	<hasPart xmlns="http://purl.org/dc/terms/" rdf:resource="edoweb:4590967"/>
+	<aggregates xmlns="http://www.openarchives.org/ore/terms/" rdf:resource="edoweb:4590968"/>
+	<hasPart xmlns="http://purl.org/dc/terms/" rdf:resource="edoweb:4590968"/>
+	<aggregates xmlns="http://www.openarchives.org/ore/terms/" rdf:resource="edoweb:4590971"/>
+	<hasPart xmlns="http://purl.org/dc/terms/" rdf:resource="edoweb:4590971"/>
+	<aggregates xmlns="http://www.openarchives.org/ore/terms/" rdf:resource="edoweb:4590972"/>
+	<hasPart xmlns="http://purl.org/dc/terms/" rdf:resource="edoweb:4590972"/>
+</rdf:Description>
 
 h3. Read descriptive metadata
 
@@ -168,21 +186,16 @@ Content-Type: text/plain
 Vary: Accept-Encoding
 Transfer-Encoding: chunked
 
-<http://lobid.org/resource/HT017246115> <http://purl.org/vocab/frbr/core#exemplar> <http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack> .
-<http://lobid.org/resource/HT017246115> <http://purl.org/dc/elements/1.1/creator> <http://d-nb.info/gnd/1023072823> .
-<http://lobid.org/resource/HT017246115> <http://xmlns.com/foaf/0.1/isPrimaryTopicOf> <http://193.30.112.134/F/?func=find-c&ccl_term=IDN%3DHT017246115> .
-<http://lobid.org/resource/HT017246115> <http://iflastandards.info/ns/isbd/elements/P1004> "Konzepte f\u00FCr ein erfolgreiches Standortmarketing am Beispiel von der Nordstad in Luxemburg" .
-<http://lobid.org/resource/HT017246115> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/BibliographicResource> .
-<http://lobid.org/resource/HT017246115> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ontology/bibo/Book> .
-<http://lobid.org/resource/HT017246115> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/vocab/frbr/core#Manifestation> .
-<http://lobid.org/resource/HT017246115> <http://purl.org/dc/terms/issued> "2012" .
-<http://lobid.org/resource/HT017246115> <http://iflastandards.info/ns/isbd/elements/P1016> "Kaiserslautern" .
-<http://lobid.org/resource/HT017246115> <http://purl.org/dc/terms/language> <http://id.loc.gov/vocabulary/iso639-2/deu> .
-<http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack> <http://purl.org/ontology/daia/label> "ARB 095/12-Brack" .
-<http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack> <http://purl.org/vocab/frbr/core#owner> <http://lobid.org/organisation/DE-386-02> .
-<http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack> <http://purl.org/vocab/frbr/core#exemplarOf> <http://lobid.org/resource/HT017246115> .
-<http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/vocab/frbr/core#Item> .
-
+<edoweb:1234> <http://purl.org/vocab/frbr/core#exemplar> <http://lobid.org/item/HT017246115%3AARB+095%C2%A712-Brack> .
+<edoweb:1234> <http://purl.org/dc/elements/1.1/creator> <http://d-nb.info/gnd/1023072823> .
+<edoweb:1234> <http://xmlns.com/foaf/0.1/isPrimaryTopicOf> <http://193.30.112.134/F/?func=find-c&ccl_term=IDN%3DHT017246115> .
+<edoweb:1234> <http://iflastandards.info/ns/isbd/elements/P1004> "Konzepte f\u00FCr ein erfolgreiches Standortmarketing am Beispiel von der Nordstad in Luxemburg" .
+<edoweb:1234> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/BibliographicResource> .
+<edoweb:1234> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ontology/bibo/Book> .
+<edoweb:1234> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/vocab/frbr/core#Manifestation> .
+<edoweb:1234> <http://purl.org/dc/terms/issued> "2012" .
+<edoweb:1234> <http://iflastandards.info/ns/isbd/elements/P1016> "Kaiserslautern" .
+<edoweb:1234> <http://purl.org/dc/terms/language> <http://id.loc.gov/vocabulary/iso639-2/deu> .
 
 
 h3. Read data

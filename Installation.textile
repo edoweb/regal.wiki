@@ -53,7 +53,10 @@ h2. Configure apache
 
 bc.. a2enmod rewrite proxy
 
-p. Add /opt/regal/conf/site.conf to your apache configuration . Please refer to the manual of your linux distribution. The config defines a host directly on your server root.
+p. Edit and add /opt/regal/conf/site.conf to your apache configuration . Please refer to the manual of your linux distribution. The config defines a host directly on your server root.
+
+By default regal is installed under http://api.localhost.
+
 
 h3. Examples
 
@@ -64,6 +67,10 @@ bc.. ln -s /opt/regal/conf/site.conf /etc/apache2/vhosts.d/regal.conf
 p. 2. Or add a line to your main config
 
 bc.. sudo echo "Include /opt/regal/conf/site.conf" >> /etc/apache2/apache2.conf
+
+h2. Configure /etc/hosts
+
+bc.. sudo echo "api.localhost" >> /etc/hosts
 
 p. *Restart*!
 
@@ -89,7 +96,7 @@ bc.. cd /opt/regal/src/regal-tests
 
 p. Edit user and password
  
-bc.. emacs src/test/resources/test.properties
+bc.. emacs /opt/regal/src/test/resources/test.properties
 
 p. *run*
 
