@@ -12,7 +12,7 @@ A node is a resource with a stable URI and a well defined set of components and 
 Common Pathes:
 
 bc.. 
-http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e/about
+http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e.rdf|.json|.html
 http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e/data
 http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e/metadata
 
