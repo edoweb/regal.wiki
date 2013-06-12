@@ -1,0 +1,35 @@
+
+h1. Writing a Regal Extension 
+
+Regal provides a framework for mirroring repositories. Examples can be found in "github":http://github.com/edoweb/regal/, e.g. "dipp-sync":https://github.com/edoweb/regal/tree/master/dipp-sync , "opus-sync":https://github.com/edoweb/regal/tree/master/opus-sync
+
+Please add the following dependency to your maven project
+
+bc.. <dependency>
+	<groupId>de.nrw.hbz.regal</groupId>
+	<artifactId>regal-sync</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+</dependency>
+
+h2. Write a Downloader
+
+A downloader implements the de.nrw.hbz.regal.sync.ingest.DownloaderInterface or extends the abstract class de.nrw.hbz.regal.sync.ingest.Downloader.
+The abstract class Downloader provides a standard Download-Logic. All you have to define is the download of single object identified by an id. The object must be stored in the downloadDirectory.
+
+bc.. protected abstract void downloadObject(File downloadDirectory, String pid);
+
+
+h2. Write a Builder
+
+Writing a builder is similar to writing a Downloader. The Builder knows the datastructure used by the Downloader and reads it into a object of type de.nrw.hbz.regal.sync.extern.DigitalEntity.
+Therefore the Builder must implement the interface de.nrw.hbz.regal.sync.extern.DigitalEntityBuilder which prescribes exactly one method.
+
+bc.. public DigitalEntity build(String baseDir, String pid) throws Exception;
+
+h2. Write a Mapper
+
+h2. Write a Ingester
+
+h2. Write a Config
+
+h2. Install
