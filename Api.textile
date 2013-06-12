@@ -73,7 +73,7 @@ bc.. PUT http://localhost/resources/edoweb:uuid/data
 bc.. REQUEST multipart/mixed
 
 bc.. Example
-curl -i -u user:password -XPUT http://localhost/resources/edoweb:1234/data --form "data=@test.pdf" --form "type=application/pdf" --form "name=test.pdf" -H "Content-Type:multipart/mixed";echo
+curl -i -u user:password -XPUT http://localhost/resources/edoweb:1234/data --form "data=@test.pdf" --form "type=application/pdf" --form "name=test" -H "Content-Type:multipart/mixed";echo
 
 
 h2. Read
