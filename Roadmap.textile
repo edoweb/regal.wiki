@@ -4,7 +4,7 @@ h1. 0.1 Release
 
 Module: regal-drupal, regal
 
-Status: *Planned*
+Status: *Planned* for 2013-10-01
 
 h2. Spiegelung Digitool/Fedora
 
@@ -84,7 +84,7 @@ Module: regal
 
 Status: *Done*
 
-h1. DOI-Vergabe
+h2. DOI-Vergabe
 
 Module: regal
 
@@ -95,7 +95,7 @@ h1. 0.2 Release
 
 Module: regal, regal-drupal
 
-Status: *Planned*
+Status: *Planned* for 2014-06-30
 
 h2. DA-NRW Anbindung
 
@@ -126,7 +126,7 @@ h1. 0.3 Release
 
 Module: regal, regal-drupal
 
-Status: *Planned*
+Status: *Planned* for 2015-03-31
 
 h2. Ingest Webpages
 
