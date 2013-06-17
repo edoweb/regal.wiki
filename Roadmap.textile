@@ -1,4 +1,10 @@
-h1. Spiegelung Digitool/Fedora
+h1. 0.1 Release 
+
+Module: regal-drupal, regal
+
+Status: *Planned*
+
+h2. Spiegelung Digitool/Fedora
 
 Module: regal
 
@@ -6,7 +12,7 @@ Beschreibung: Die Digitool Objekte können gespiegelt werden
 
 Status: DONE
 
-h1. CMS-System Auswahl
+h2. CMS-System Auswahl
 
 Module: regal-drupal
 
@@ -14,7 +20,7 @@ Beschreibung: Es ist klar welches CMS eingesetzt wird.
 
 Status: *DONE*
 
-h1. Fedora OAI-Schnittstelle
+h2. Fedora OAI-Schnittstelle
 
 Module: regal
 
@@ -22,7 +28,7 @@ Eine konfigurierbare OAI-PMH Schnittstelle steht zur Verfügung
 
 Status: *DONE*
 
-h1. Ingest Monographien
+h2. Ingest Monographien
 
 Module: regal, regal-drupal
 
@@ -30,7 +36,7 @@ Monographien lassen sich anlegen, erschließen, speichern und bearbeiten.
 
 Status: *DONE*
 
-h1. PDF/A Konvertierung
+h2. PDF/A Konvertierung
 
 Module: regal
 
@@ -38,7 +44,7 @@ PDFs werden konvertiert
 
 Status: *STARTED*
 
-h1. Ingest EJournals
+h2. Ingest EJournals
 
 Module: regal, regal-drupal
 
@@ -46,31 +52,31 @@ EJournals lassen sich anlegen, erschließen, speichern und bearbeiten.
 
 Status: *DONE*
 
-h1. Volltextextraktion
+h2. Volltextextraktion
 
 Module: regal
 
 Status: *DONE*
 
-h1. Metadatenübernahme ins Backend
+h2. Metadatenübernahme ins Backend
 
 Module: regal-drupal
 
 Status: *DONE*
 
-h1. Anbindung Verbundkatalog
+h2. Anbindung Verbundkatalog
 
 Module: regal
 
 Status: *Planned*
 
-h1. OAI-ORE
+h2. OAI-ORE
 
 Module: regal
 
 Status: *Done*
 
-h1. Epicur
+h2. Epicur
 
 Module: regal
 
@@ -82,35 +88,6 @@ Module: regal
 
 Status: *Planned*
 
-h1. 0.1 Release 
-
-Module: regal-drupal, regal
-
-Status: *Planned*
-
-h1. DA-NRW Anbindung
-
-Module: regal
-
-Status: *Planned*
-
-h1. Memento 
-
-Module: regal
-
-Status: *Planned*
-
-h1. Adminoberfläche
-
-Module: regal-drupal
-
-Status: *Planned*
-
-h1. Rechercheoberfläche
-
-Module: regal-drupal
-
-Status: *Planned*
 
 h1. 0.2 Release
 
@@ -118,35 +95,62 @@ Module: regal, regal-drupal
 
 Status: *Planned*
 
-h1. Ingest Webpages
+h2. DA-NRW Anbindung
 
-Module: regal, regal-drupal
-
-Status: *Planned*
-
-h1. Erschließung Webpages
-
-Module: regal, regal-drupal
+Module: regal
 
 Status: *Planned*
 
-h1. Recherche Webpages
+h2. Memento 
 
-Module: regal, regal-drupal
+Module: regal
 
 Status: *Planned*
 
-h1. Viewer Webpages
+h2. Adminoberfläche
 
 Module: regal-drupal
 
 Status: *Planned*
+
+h2. Rechercheoberfläche
+
+Module: regal-drupal
+
+Status: *Planned*
+
 
 h1. 0.3 Release
 
 Module: regal, regal-drupal
 
 Status: *Planned*
+
+h2. Ingest Webpages
+
+Module: regal, regal-drupal
+
+Status: *Planned*
+
+h2. Erschließung Webpages
+
+Module: regal, regal-drupal
+
+Status: *Planned*
+
+h2. Recherche Webpages
+
+Module: regal, regal-drupal
+
+Status: *Planned*
+
+h2. Viewer Webpages
+
+Module: regal-drupal
+
+Status: *Planned*
+
+
 
 
 
