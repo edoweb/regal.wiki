@@ -286,3 +286,5 @@ bc.. POST http://localhost/utils/epicur/uuid
 h3. Extract text from pdf (pdfbox)
 
 bc.. POST http://localhost/utils/ocr/uuid
+
+p. "Top":https://github.com/edoweb/regal/wiki/home
