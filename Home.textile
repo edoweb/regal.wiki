@@ -2,6 +2,10 @@
 
 Regal - repository and graph-based api for library data
 
+*Not released yet* - Documentation is not aligned to current master branch!
+*In Development*
+
+
 "About":https://github.com/edoweb/regal/wiki/about
 
 "Installation":https://github.com/edoweb/regal/wiki/installation
