@@ -6,6 +6,8 @@ Module: regal-drupal, regal
 
 Status: *Planned* for 2013-10-01
 
+
+
 h4. Spiegelung Digitool/Fedora
 
 Module: regal
@@ -97,6 +99,8 @@ Module: regal, regal-drupal
 
 Status: *Planned* for 2014-06-30
 
+
+
 h4. DA-NRW Anbindung
 
 Module: regal
@@ -127,6 +131,8 @@ h1. 0.3 Release
 Module: regal, regal-drupal
 
 Status: *Planned* for 2015-03-31
+
+
 
 h4. Ingest Webpages
 
