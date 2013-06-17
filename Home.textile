@@ -2,7 +2,7 @@
 
 Regal - repository and graph-based api for library data
 
-*Not released yet* -documentation is not in alignment with current master branch!
+*Not released yet* - documentation is not in alignment with current master branch!
 
 
 
