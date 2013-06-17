@@ -6,7 +6,7 @@ Module: regal-drupal, regal
 
 Status: *Planned* for 2013-10-01
 
-h2. Spiegelung Digitool/Fedora
+h4. Spiegelung Digitool/Fedora
 
 Module: regal
 
@@ -14,7 +14,7 @@ Beschreibung: Die Digitool Objekte können gespiegelt werden
 
 Status: DONE
 
-h2. CMS-System Auswahl
+h4. CMS-System Auswahl
 
 Module: regal-drupal
 
@@ -22,7 +22,7 @@ Beschreibung: Es ist klar welches CMS eingesetzt wird.
 
 Status: *DONE*
 
-h2. Fedora OAI-Schnittstelle
+h4. Fedora OAI-Schnittstelle
 
 Module: regal
 
@@ -30,7 +30,7 @@ Eine konfigurierbare OAI-PMH Schnittstelle steht zur Verfügung
 
 Status: *DONE*
 
-h2. Ingest Monographien
+h4. Ingest Monographien
 
 Module: regal, regal-drupal
 
@@ -38,7 +38,7 @@ Monographien lassen sich anlegen, erschließen, speichern und bearbeiten.
 
 Status: *DONE*
 
-h2. PDF/A Konvertierung
+h4. PDF/A Konvertierung
 
 Module: regal
 
@@ -46,7 +46,7 @@ PDFs werden konvertiert
 
 Status: *STARTED*
 
-h2. Ingest EJournals
+h4. Ingest EJournals
 
 Module: regal, regal-drupal
 
@@ -54,37 +54,37 @@ EJournals lassen sich anlegen, erschließen, speichern und bearbeiten.
 
 Status: *DONE*
 
-h2. Volltextextraktion
+h4. Volltextextraktion
 
 Module: regal
 
 Status: *DONE*
 
-h2. Metadatenübernahme ins Backend
+h4. Metadatenübernahme ins Backend
 
 Module: regal-drupal
 
 Status: *DONE*
 
-h2. Anbindung Verbundkatalog
+h4. Anbindung Verbundkatalog
 
 Module: regal
 
 Status: *Planned*
 
-h2. OAI-ORE
+h4. OAI-ORE
 
 Module: regal
 
 Status: *Done*
 
-h2. Epicur
+h4. Epicur
 
 Module: regal
 
 Status: *Done*
 
-h2. DOI-Vergabe
+h4. DOI-Vergabe
 
 Module: regal
 
@@ -97,25 +97,25 @@ Module: regal, regal-drupal
 
 Status: *Planned* for 2014-06-30
 
-h2. DA-NRW Anbindung
+h4. DA-NRW Anbindung
 
 Module: regal
 
 Status: *Planned*
 
-h2. Memento 
+h4. Memento 
 
 Module: regal
 
 Status: *Planned*
 
-h2. Adminoberfläche
+h4. Adminoberfläche
 
 Module: regal-drupal
 
 Status: *Planned*
 
-h2. Rechercheoberfläche
+h4. Rechercheoberfläche
 
 Module: regal-drupal
 
@@ -128,25 +128,25 @@ Module: regal, regal-drupal
 
 Status: *Planned* for 2015-03-31
 
-h2. Ingest Webpages
+h4. Ingest Webpages
 
 Module: regal, regal-drupal
 
 Status: *Planned*
 
-h2. Erschließung Webpages
+h4. Erschließung Webpages
 
 Module: regal, regal-drupal
 
 Status: *Planned*
 
-h2. Recherche Webpages
+h4. Recherche Webpages
 
 Module: regal, regal-drupal
 
 Status: *Planned*
 
-h2. Viewer Webpages
+h4. Viewer Webpages
 
 Module: regal-drupal
 
