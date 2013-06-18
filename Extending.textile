@@ -13,7 +13,7 @@ bc.. <dependency>
 h2. Write a Downloader
 
 A downloader implements the de.nrw.hbz.regal.sync.ingest.DownloaderInterface or extends the abstract class de.nrw.hbz.regal.sync.ingest.Downloader.
-The abstract class Downloader provides a standard Download-Logic. All you have to define is the download of single object identified by an id. The object must be stored in the downloadDirectory.
+The abstract class Downloader provides a standard Download-Logic. All you have to do is to write a routine for the download of single object identified by an id. The object must be stored in the downloadDirectory.
 
 bc.. protected abstract void downloadObject(File downloadDirectory, String pid);
 
