@@ -35,8 +35,7 @@ sudo chown -R user /opt/regal
 chmod u+x install.sh
 ./install.sh
 
-p.
-*The install script will download many maven artifacts. This will take some time.*
+p. *The install script will download many maven artifacts. This will take some time.*
 *Troubleshooting: "build":https://github.com/edoweb/regal/wiki/build  first*
 
 h2.  Make html readable 
