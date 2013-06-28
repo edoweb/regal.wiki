@@ -19,4 +19,4 @@ bc.. <edoweb:pid> <http://purl.org/dc/elements/1.1/creator> <http://d-nb.info/gn
 
 p. Vocabulary
 
-http://lobid.org/dataset/resource/properties.txt
+"http://lobid.org/dataset/resource/properties.txt":http://lobid.org/dataset/resource/properties.txt
