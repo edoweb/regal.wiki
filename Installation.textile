@@ -69,10 +69,6 @@ p. 2. Or add a line to your main config
 
 bc.. sudo echo "Include /opt/regal/conf/site.conf" >> /etc/apache2/apache2.conf
 
-h2. Configure /etc/hosts
-
-bc.. sudo echo "api.localhost" >> /etc/hosts
-
 p. *Restart*!
 
 bc.. sudo /etc/init.d/apache2 restart
