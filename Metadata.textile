@@ -20,3 +20,7 @@ bc.. <edoweb:pid> <http://purl.org/dc/elements/1.1/creator> <http://d-nb.info/gn
 p. Vocabulary
 
 "http://lobid.org/dataset/resource/properties.txt":http://lobid.org/dataset/resource/properties.txt
+
+Future releases of regal will follow the recommendations of the "DINI-AG-KIM":https://wiki.dnb.de/x/cYMOB which is in close contact to the "BIBFRAME":http://bibframe.org/ initiative.  
+
+

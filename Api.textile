@@ -1,14 +1,14 @@
 h1. About
 
-The regal-api provides a RESTful interface to the storage system - currently "fedora commons":http://www.fedora-commons.org/documentation/3.0/userdocs/. The api works on "typed":https://github.com/edoweb/regal/wiki/Api#types nodes that are connected via "relationships":https://github.com/edoweb/regal/wiki/Api#relations such as "hasPart", "isPartOf". Each node contains data, and "metadata":https://github.com/edoweb/regal/wiki/Metadata. Nodes as well as types are connected to certain transformation services which provide on-the-fly access to different representations of the nodes data and metadata. 
+The regal-api provides a HTTP-based webfriendly interface to the storage system - currently "fedora commons":http://www.fedora-commons.org/documentation/3.0/userdocs/. The api works on "typed":https://github.com/edoweb/regal/wiki/Api#types resources that are connected via "relationships":https://github.com/edoweb/regal/wiki/Api#relations such as "hasPart", "isPartOf". Each node contains data, and "metadata":https://github.com/edoweb/regal/wiki/Metadata. Resources are connected to certain transformation services which provide on-the-fly access to different representations of their data and metadata. 
 
 h1. Basic concepts
 
-In general the regal-api supports the common HTTP-Methods on each object part. Clients can create new objects by PUTting a "namespaced:UUID":https://github.com/edoweb/regal/wiki/Api#namespaces and a "type":https://github.com/edoweb/regal/wiki/Api#types to the api. The data and metadata of an object can be accessed through /data, and /metadata. A GET to the actual resource will result in a 303 redirect to a .rdf, .json, or .html representation. The .rdf, .json, or .html part of an object can not be manipulated. It just gives an ("OAI-ORE":http://www.openarchives.org/ore/ -)aggregated view on the object and its parts. Though only a small set of formats is "fully supported":https://github.com/edoweb/regal/wiki/Api#formats by Regal, you are free to put any kind of /data or /metadata to a node.
+In general the regal-api supports the common HTTP-Methods on each object part. Clients can create new resources by PUTting a "namespaced:UUID":https://github.com/edoweb/regal/wiki/Api#namespaces and a "type":https://github.com/edoweb/regal/wiki/Api#types to the api. The data and metadata of a resource can be accessed through /data, and /metadata. A GET to the actual resource will result in a 303 redirect to a .rdf, .json, or .html representation. The .rdf, .json, or .html part of an object can not be manipulated. It just gives an ("OAI-ORE":http://www.openarchives.org/ore/ -)aggregated view on the resource and its parts. Though only a small set of formats is "fully supported":https://github.com/edoweb/regal/wiki/Api#formats by Regal, you are free to put any kind of /data or /metadata to a resource.
 
-h2. Nodes
+h2. Resources
 
-A node is a resource with a stable URI and a well defined set of components and operations. All nodes resides at http://{host}/resources. A node is identified by an id like http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e . 
+Every resource has a stable URI and a well defined set of components and operations. All nodes resides at http://{host}/resources. A node is identified by an id like http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e . 
 Common Pathes:
 
 bc.. 
@@ -18,7 +18,7 @@ http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e/metadata
 
 h2. Types
 
-A node must have one of the following types
+A resource must have one of the following types
 
 bc.. monograph, journal, volume, webpage, version, file, supplement, article, issue
 
@@ -31,7 +31,6 @@ bc.. hasPart, isPartOf
 h2. Namespaces and URIs
 
 The regal-api requires and uses namespaces. Each object is in a certain namespace. Namespaces are explicitly defined by the client as a colon separated prefix, e.g. edoweb:40fd0608-09b0-4917-80e6-135270cf388e.
-The api doesn't provide http-URIs for its content. All resources are referenced by their namespace qualified IDs. It is up to the frontend system to create stable HTTP-URIs.
 
 h2. Formats
 

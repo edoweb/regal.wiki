@@ -15,7 +15,7 @@ cd regal-installer
 
 h2. Edit 
 
-p. Edit variables.sh as you need e.g. 
+p. Edit variables.conf as you need e.g. 
 
 bc.. ARCHIVE_HOME=/opt/regal
 SERVER=localhost
@@ -93,7 +93,7 @@ bc.. cd /opt/regal/src/regal-tests
 
 p. Edit user and password
  
-bc.. emacs /opt/regal/src/test/resources/test.properties
+bc.. emacs /opt/regal/src/regal-tests/src/test/resources/test.properties
 
 p. *run*
 
@@ -102,10 +102,20 @@ bc.. mvn test
 p. Finished ?!
 Navigate your browser to http://localhost
 
-h2. Update
+h2. Update to newest release
 
 bc.. cd /opt/regal/bin
 ./install.sh -u 
+
+h2. Update to newest snapshot
+
+bc.. cd /opt/regal/bin
+./install.sh -u test
+
+h2. Update from local branch
+
+bc.. cd /opt/regal/bin
+./install.sh -u local
 
 h2. Syncer Extensions
 
