@@ -43,7 +43,7 @@ The regal-api requires and uses namespaces. Each object is in a certain namespac
 h2. Formats
 
 Regal supports pdf, zip and warc files with additional services, such as fulltext-extraction, technical metadata etc.
-Regal reuses a set of "rdf-properties":https://github.com/edoweb/regal/wiki/metadata and supports it with metadata transformations to oai_dc and epicur.
+Regal reuses a set of "rdf-properties":https://github.com/edoweb/regal/wiki/metadata and supports metadata transformations to oai_dc and epicur.
 
 
 h1. Operations
