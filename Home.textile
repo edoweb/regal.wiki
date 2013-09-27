@@ -6,9 +6,11 @@ Regal - repository and graph-based api for library data
 
 "About":https://github.com/edoweb/regal/wiki/about
 
+"Build":https://github.com/edoweb/regal/wiki/build
+
 "Installation":https://github.com/edoweb/regal/wiki/Basic-Installation
- - "OAI-PMH Installation":https://github.com/edoweb/regal/wiki/Oai-PmhInstallation
- - "Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
+ "OAI-PMH Installation":https://github.com/edoweb/regal/wiki/Oai-PmhInstallation
+ "Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
 
 "API":https://github.com/edoweb/regal/wiki/api
 
@@ -16,6 +18,6 @@ Regal - repository and graph-based api for library data
 
 "Metadata":https://github.com/edoweb/regal/wiki/metadata
 
-"Build":https://github.com/edoweb/regal/wiki/build
+
 
 
