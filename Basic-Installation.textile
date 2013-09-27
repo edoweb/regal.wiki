@@ -81,12 +81,6 @@ h2. Integration Test
 
 bc.. cd /opt/regal/src/regal-tests
 
-p. Edit user and password
- 
-bc.. emacs /opt/regal/src/regal-tests/src/test/resources/test.properties
-
-p. *run*
-
 bc.. mvn -Dtest=IntegrationTests test
 
 p. Ready ?!
