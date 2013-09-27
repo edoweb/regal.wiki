@@ -1,4 +1,5 @@
 For a detailed Api-Documentation - "install regal":https://github.com/edoweb/regal/wiki/Basic-Installation and navigate to http://localhost/api
+
 h1. About
 
 The regal-api provides a HTTP-based webfriendly interface to the storage system - currently "fedora commons":http://www.fedora-commons.org/documentation/3.0/userdocs/. The api works on "typed":https://github.com/edoweb/regal/wiki/Api#types resources that are connected via "relationships":https://github.com/edoweb/regal/wiki/Api#relations such as "hasPart", "isPartOf". Each node contains data, and "metadata":https://github.com/edoweb/regal/wiki/Metadata. Resources are connected to certain transformation services which provide on-the-fly access to different representations of their data and metadata. 
