@@ -9,7 +9,6 @@ In general the regal-api supports the common HTTP-Methods on each object part. C
 application/rdf+xml
 application/json
 text/html
-application/vnd.json+regal+v0.1
 
 The rdf and json representations can not be manipulated. They just provide an aggregated view to the resource using "OAI-ORE":http://www.openarchives.org/ore/.
 
