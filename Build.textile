@@ -1,4 +1,3 @@
-
 h1. Build
 
 bc.. mvn clean install 
@@ -15,6 +14,6 @@ mvn assembly:assembly
 
 h1. Test
 
-Please "install Regal":https://github.com/edoweb/regal/wiki/installation. Then run regal-tests.
+Please "install Regal":https://github.com/edoweb/regal/wiki/Basic-Installation. Then run regal-tests.
 
 p. "Top":https://github.com/edoweb/regal/wiki/home
