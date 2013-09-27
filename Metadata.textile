@@ -1,3 +1,12 @@
+p. Vocabulary
+
+"http://lobid.org/dataset/resource/properties.txt":http://lobid.org/dataset/resource/properties.txt
+
+Future releases of regal will follow the recommendations of the "DINI-AG-KIM":https://wiki.dnb.de/x/cYMOB which is in close contact to the "BIBFRAME":http://bibframe.org/ initiative. 
+See also this "application profile":https://github.com/acka47/JSON-LD-contexts/blob/master/titledata-context.jsonld
+
+p. Regal Specific
+ 
 p. Example
 
 bc.. <edoweb:pid> <http://purl.org/dc/elements/1.1/creator> <http://d-nb.info/gnd/13423779X> .
@@ -16,11 +25,4 @@ bc.. <edoweb:pid> <http://purl.org/dc/elements/1.1/creator> <http://d-nb.info/gn
 <edoweb:pid> <http://purl.org/dc/terms/subject> <http://d-nb.info/gnd/4308413-8> .
  
 <edoweb:pid> <http://www.umbel.org/specifications/vocabulary#isLike> <http://lobid.org/resource/HT016652002>.
-
-p. Vocabulary
-
-"http://lobid.org/dataset/resource/properties.txt":http://lobid.org/dataset/resource/properties.txt
-
-Future releases of regal will follow the recommendations of the "DINI-AG-KIM":https://wiki.dnb.de/x/cYMOB which is in close contact to the "BIBFRAME":http://bibframe.org/ initiative.  
-
 

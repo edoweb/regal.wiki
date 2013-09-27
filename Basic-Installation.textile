@@ -1,9 +1,18 @@
-*Please handle with care. For developers only.*
+"Basic Installation":https://github.com/edoweb/regal/wiki/Basice-Installation
+"OAI-PMH Installation":https://github.com/edoweb/regal/wiki/Oai-PmhInstallation
+"Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
+
+h1. Ubuntu server installation
 
 h2. Required
  
-p. apache2 with proxy and rewrite module, maven3, git!
+- apache2  
+- mod_proxy 
+- mod_rewrite
 
+- maven3
+- git
+- java 6
 
 h2. Download
 
@@ -35,18 +44,12 @@ sudo chown -R user /opt/regal
 chmod u+x install.sh
 ./install.sh
 
-p. *The install script will download many maven artifacts. This will take some time.*
+p. *The install script will download a lot of maven artifacts. This will take some time.*
 *Troubleshooting: "build":https://github.com/edoweb/regal/wiki/build  first*
 
-h2.  Make html readable 
-
-p. Please refer to the manual of your linux distribution.
+h2.  Make html readable for apache user
 
 bc.. chown -R www-data /opt/regal/html
-
-p. or something like
-
-bc.. chown -R :www /opt/regal/html
 
 h2. Configure apache
 
@@ -54,20 +57,7 @@ h2. Configure apache
 
 bc.. a2enmod rewrite proxy
 
-p. Edit and add /opt/regal/conf/site.conf to your apache configuration . Please refer to the manual of your linux distribution. The config defines a host directly on your server root.
-
-By default regal is installed under http://api.localhost.
-
-
-h3. Examples
-
-p. 1. Manual link in to a site directory
-
 bc.. ln -s /opt/regal/conf/site.conf /etc/apache2/vhosts.d/regal.conf
-
-p. 2. Or add a line to your main config
-
-bc.. sudo echo "Include /opt/regal/conf/site.conf" >> /etc/apache2/apache2.conf
 
 p. *Restart*!
 
@@ -97,10 +87,12 @@ bc.. emacs /opt/regal/src/regal-tests/src/test/resources/test.properties
 
 p. *run*
 
-bc.. mvn test
+bc.. mvn -Dtest=IntegrationTests test
 
-p. Finished ?!
+p. Ready ?!
 Navigate your browser to http://localhost
+
+h1. Update from source
 
 h2. Update to newest release
 
@@ -116,10 +108,5 @@ h2. Update from local branch
 
 bc.. cd /opt/regal/bin
 ./install.sh -u local
-
-h2. Syncer Extensions
-
-bc.. cd /opt/regal/bin
-./install.sh -ext /opt/regal/edoweb-sync/src/main/resources/edoweb.conf
 
 p. "Top":https://github.com/edoweb/regal/wiki/home

@@ -1,0 +1,33 @@
+h1. Install OAI-PMH
+
+h3. Create Database
+
+bc.. mysql -u root -p
+CREATE DATABASE proai;
+CREATE USER proai IDENTIFIED BY 'proaipwd';
+SET PASSWORD FOR 'proai'@'localhost' = PASSWORD('proaipwd');
+GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP ON proai.* TO 'proai'@'localhost';
+
+h3. Copy oai-pmh.war
+
+bc.. cp /opt/regal/src/regal-ui/bin/oai-pmh.war /opt/regal/fedora/tomcat/webapps
+
+h3. Stop OAI-Service
+
+bc.. localhost:8080/manager/html/stop?path=/oai-pmh 
+
+h3. Clean up
+
+bc.. mysqldump -uproai -pproaipwd --add-drop-table --no-data proai|grep ^DROP|mysql -uproai -pproaipwd proai
+
+h3. Configure
+
+bc.. editor /opt/regal/conf/proai.properties
+
+bc.. cp /opt/regal/conf/proai.properties /opt/regal/fedora/tomcat/webapps/proai/WEB_INF/classes
+
+h3. Start OAI-Service 
+
+bc.. localhost:8080/manager/html/start?path=/oai-pmh 
+
+p. "Top":https://github.com/edoweb/regal/wiki/home

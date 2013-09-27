@@ -4,11 +4,20 @@ The regal-api provides a HTTP-based webfriendly interface to the storage system 
 
 h1. Basic concepts
 
-In general the regal-api supports the common HTTP-Methods on each object part. Clients can create new resources by PUTting a "namespaced:UUID":https://github.com/edoweb/regal/wiki/Api#namespaces and a "type":https://github.com/edoweb/regal/wiki/Api#types to the api. The data and metadata of a resource can be accessed through /data, and /metadata. A GET to the actual resource will result in a 303 redirect to a .rdf, .json, or .html representation. The .rdf, .json, or .html part of an object can not be manipulated. It just gives an ("OAI-ORE":http://www.openarchives.org/ore/ -)aggregated view on the resource and its parts. Though only a small set of formats is "fully supported":https://github.com/edoweb/regal/wiki/Api#formats by Regal, you are free to put any kind of /data or /metadata to a resource.
+In general the regal-api supports the common HTTP-Methods on each object part. Clients can create new resources by PUTing a "namespaced:UUID":https://github.com/edoweb/regal/wiki/Api#namespaces and a "type":https://github.com/edoweb/regal/wiki/Api#types to the api. The data and metadata of a resource can be accessed through /data, and /metadata. A GET to the actual resource will result in a 303 redirect to a .rdf, .json, .html, or .regal representation corresponding to the following mediatypes.
+
+application/rdf+xml
+application/json
+text/html
+application/vnd.json+regal+v0.1
+
+The rdf and json representations can not be manipulated. They just provide an aggregated view to the resource using "OAI-ORE":http://www.openarchives.org/ore/.
+
+Though only a small set of formats is "fully supported":https://github.com/edoweb/regal/wiki/Api#formats by Regal, you are free to put any kind of /data or /metadata to a resource.
 
 h2. Resources
 
-Every resource has a stable URI and a well defined set of components and operations. All nodes resides at http://{host}/resources. A node is identified by an id like http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e . 
+Every resource has a stable URI and a well defined set of components and operations. All nodes resides at http://{host}/resource. A node is identified by an id like http://{host}/resource/example:40fd0608-09b0-4917-80e6-135270cf388e . 
 Common Pathes:
 
 bc.. 
@@ -18,7 +27,7 @@ http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e/metadata
 
 h2. Types
 
-A resource must have one of the following types
+A resource can have one of the following types
 
 bc.. monograph, journal, volume, webpage, version, file, supplement, article, issue
 
@@ -34,8 +43,8 @@ The regal-api requires and uses namespaces. Each object is in a certain namespac
 
 h2. Formats
 
-Regal supports pdf, zip and warc files with additional services, such as fulltext-extraction, technical metadata "etc":https://github.com/edoweb/regal/wiki/roadmap.
-Regal reuses a set of "rdf-properties":https://github.com/edoweb/regal/wiki/metadata and supports it with metadata transformations to oai_dc and "other formats":https://github.com/edoweb/regal/wiki/roadmap.
+Regal supports pdf, zip and warc files with additional services, such as fulltext-extraction, technical metadata etc.
+Regal reuses a set of "rdf-properties":https://github.com/edoweb/regal/wiki/metadata and supports it with metadata transformations to oai_dc and epicur.
 
 
 h1. Operations

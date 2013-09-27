@@ -1,0 +1,8 @@
+h1. Install Syncmodule
+
+h2. Syncer Extensions
+
+bc.. cd /opt/regal/bin
+./install.sh -ext /opt/regal/edoweb-sync/src/main/resources/edoweb.conf
+
+p. "Top":https://github.com/edoweb/regal/wiki/home

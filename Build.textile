@@ -15,6 +15,6 @@ mvn assembly:assembly
 
 h1. Test
 
-Please "install Regal":https://github.com/edoweb/regal/wiki/installation before run regal-tests.
+Please "install Regal":https://github.com/edoweb/regal/wiki/installation. Then run regal-tests.
 
 p. "Top":https://github.com/edoweb/regal/wiki/home
