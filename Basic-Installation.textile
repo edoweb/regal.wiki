@@ -63,6 +63,9 @@ p. *Restart*!
 
 bc.. sudo /etc/init.d/apache2 restart
 
+p. *Ready ?!*
+Navigate to http://localhost
+
 h2. Manual Test
 
 p. Create an object
@@ -82,9 +85,6 @@ h2. Integration Test
 bc.. cd /opt/regal/src/regal-tests
 
 bc.. mvn -Dtest=IntegrationTests test
-
-p. Ready ?!
-Navigate your browser to http://localhost
 
 h1. Update from source
 
