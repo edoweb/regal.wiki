@@ -1,4 +1,4 @@
-For a detailed Api-Documentation - "install regal":https://github.com/edoweb/regal/wiki/Basic-Installation and navigate to http://localhost/api
+For a detailed api docu - "install regal":https://github.com/edoweb/regal/wiki/Basic-Installation and navigate to http://localhost/api
 
 h1. About
 
