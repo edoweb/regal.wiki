@@ -1,4 +1,4 @@
-"Basic Installation":https://github.com/edoweb/regal/wiki/Basice-Installation
+"Basic Installation":https://github.com/edoweb/regal/wiki/Basic-Installation
 "OAI-PMH Installation":https://github.com/edoweb/regal/wiki/Oai-PmhInstallation
 "Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
 
