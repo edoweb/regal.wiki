@@ -74,11 +74,15 @@ bc.. curl -i -uadmin:admin -XPUT http://localhost/resource/test:1234 -d '{"type"
 
 p. Upload a test file
 
-bc.. curl -i -uadmin:admin -XPUT http://localhost/resource/test:1234/data --form "data=@test.pdf" --form "type=application/pdf" -H "Content-Type:multipart/mixed";echo
+bc.. curl -i -uadmin:admin -XPUT http://localhost/resource/test:1234/data --form "data=@test.pdf" --form "type=application/pdf" --form "label=putTheFileNameInHere" -H "Content-Type:multipart/mixed";echo
+
+p. Upload example metadata
+
+bc.. curl -i -uadmin:admin -XPUT http://localhost/resource/test:1234/metadata -d'<test:1234> <http://iflastandards.info/ns/isbd/elements/P1004> "Title of the resource"^^<http://www.w3.org/2001/XMLSchema#string> .' -H "Content-Type:text/plain";echo
 
 p. Index the test object
 
-bc.. curl -i -u admin:admin -XPOST http://localhost/utils/index/test:1234
+bc.. curl -i -u admin:admin -XPOST http://localhost/utils/index/test:1234;echo
 
 h2. Integration Test
 
