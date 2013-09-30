@@ -70,15 +70,15 @@ h2. Manual Test
 
 p. Create an object
 
-bc.. curl -i -u user:password -XPUT http://localhost/resources/test:1234 -d '{"type":"monograph"}' -H "Content-Type:application/json";echo
+bc.. curl -i -uadmin:admin -XPUT http://localhost/resource/test:1234 -d '{"type":"monograph"}' -H "Content-Type:application/json";echo
 
 p. Upload a test file
 
-bc.. curl -i -u user:password -XPUT http://localhost/resources/test:1234/data --form "data=@test.pdf" --form "type=application/pdf" -H "Content-Type:multipart/mixed";echo
+bc.. curl -i -uadmin:admin -XPUT http://localhost/resource/test:1234/data --form "data=@test.pdf" --form "type=application/pdf" -H "Content-Type:multipart/mixed";echo
 
 p. Index the test object
 
-bc.. curl -i -u user:password -XPOST http://localhost/utils/index/test:1234
+bc.. curl -i -u admin:admin -XPOST http://localhost/utils/index/test:1234
 
 h2. Integration Test
 
