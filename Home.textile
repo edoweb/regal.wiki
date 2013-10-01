@@ -10,7 +10,7 @@ Regal - repository and graph-based api for library data
 
 
 "Installation":https://github.com/edoweb/regal/wiki/Basic-Installation
-* "OAI-PMH Installation":https://github.com/edoweb/regal/wiki/Oai-PmhInstallation
+* "OAI-PMH Installation":https://github.com/edoweb/regal/wiki/PROAI-Installation
 * "Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
 
 
