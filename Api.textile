@@ -1,3 +1,5 @@
+{toc}
+
 For a detailed api docu - "install regal":https://github.com/edoweb/regal/wiki/Basic-Installation and navigate to http://localhost/api
 
 h1. About
@@ -6,7 +8,7 @@ The regal-api provides a HTTP-based webfriendly interface to the storage system 
 
 h1. Basic concepts
 
-In general the regal-api supports the common HTTP-Methods on each object part. Clients can create new resources by PUTing a "namespaced:UUID":https://github.com/edoweb/regal/wiki/Api#namespaces and a "type":https://github.com/edoweb/regal/wiki/Api#types to the api. The data and metadata of a resource can be accessed through /data, and /metadata. A GET to the actual resource will result in a 303 redirect to a .rdf, .json, .html, or .regal representation corresponding to the following mediatypes.
+In general the regal-api supports the HTTP-Methods GET,PUT,DELETE, and HEAD on each object part. Clients can create new resources by PUTing a "namespaced:UUID":https://github.com/edoweb/regal/wiki/Api#namespaces and a "type":https://github.com/edoweb/regal/wiki/Api#types to the api. The data and metadata of a resource can be accessed through /data, and /metadata. A GET to the actual resource will result in a 303 redirect to a .rdf, .json, .html, or .regal representation manifested in one of the following mediatypes.
 
 application/rdf+xml
 application/json
@@ -22,13 +24,15 @@ Every resource has a stable URI and a well defined set of components and operati
 Common Pathes:
 
 bc.. 
-http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e.rdf|.json|.html
-http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e/data
-http://{host}/resources/example:40fd0608-09b0-4917-80e6-135270cf388e/metadata
+PUT,GET,DELETE http://{host}/resource/example:123[.regal]
+GET,PUT,DELETE http://{host}/resource/example:123/data
+GET,PUT,DELETE http://{host}/resource/example:123/metadata
+GET,DELETE http://{host}/resource[?type={type}]
+GET http://{host}/resource/example:123.rdf|.json|.html
 
 h2. Types
 
-A resource can have one of the following types
+Regal resources are not typed. But on the level of Fedora-Commons a type can be associated to transformation services.
 
 bc.. monograph, journal, volume, webpage, version, file, supplement, article, issue
 
@@ -40,7 +44,7 @@ bc.. hasPart, isPartOf
 
 h2. Namespaces and URIs
 
-The regal-api requires and uses namespaces. Each object is in a certain namespace. Namespaces are explicitly defined by the client as a colon separated prefix, e.g. edoweb:40fd0608-09b0-4917-80e6-135270cf388e.
+The regal-api requires and uses namespaces. Each object is in a certain namespace. Namespaces are explicitly defined by the client as a colon separated prefix, e.g. edoweb:123.
 
 h2. Formats
 

@@ -1,5 +1,7 @@
 h1. Install Syncmodule
 
+The regal-sync module provides a framework to mirror content repositories to an installed Regal instance. The github repo contains several examples for the oai-pmh based mirroring of existing open access repositories.
+
 h2. Syncer Extensions
 
 bc.. cd /opt/regal/bin

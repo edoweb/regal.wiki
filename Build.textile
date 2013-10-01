@@ -1,3 +1,5 @@
+{toc}
+
 h1. Build
 
 bc.. mvn clean install 

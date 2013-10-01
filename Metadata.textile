@@ -4,25 +4,3 @@ p. Vocabulary
 
 Future releases of regal will follow the recommendations of the "DINI-AG-KIM":https://wiki.dnb.de/x/cYMOB which is in close contact to the "BIBFRAME":http://bibframe.org/ initiative. 
 See also this "application profile":https://github.com/acka47/JSON-LD-contexts/blob/master/titledata-context.jsonld
-
-p. Regal Specific
- 
-p. Example
-
-bc.. <edoweb:pid> <http://purl.org/dc/elements/1.1/creator> <http://d-nb.info/gnd/13423779X> .
-<edoweb:pid> <http://xmlns.com/foaf/0.1/isPrimaryTopicOf> <http://193.30.112.134/F/?func=find-c&ccl_term=IDN%3DHT016652002> .
-<edoweb:pid> <http://iflastandards.info/ns/isbd/elements/P1004> "Innovation management of logistics service providers" .
-<edoweb:pid> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/BibliographicResource> .
-<edoweb:pid> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ontology/bibo/Book> .
-<edoweb:pid> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/vocab/frbr/core#Manifestation> .
-<edoweb:pid> <http://purl.org/dc/terms/issued> "2010" .
-<edoweb:pid> <http://iflastandards.info/ns/isbd/elements/P1016> "Vallendar" .
-<edoweb:pid> <http://lobid.org/vocab/lobid#fulltextOnline> <http://digitool.hbz-nrw.de:1801/webclient/DeliveryManager?pid=4020117&custom_att_2=simple_viewer> .
-<edoweb:pid> <http://purl.org/dc/terms/medium> <http://iflastandards.info/ns/isbd/terms/mediatype/T1002> .
-<edoweb:pid> <http://purl.org/dc/terms/language> <http://id.loc.gov/vocabulary/iso639-2/eng> .
-<edoweb:pid> <http://purl.org/dc/terms/subject> <http://dewey.info/class/650/> .
-<edoweb:pid> <http://purl.org/dc/terms/subject> <http://d-nb.info/gnd/4161817-8> .
-<edoweb:pid> <http://purl.org/dc/terms/subject> <http://d-nb.info/gnd/4308413-8> .
- 
-<edoweb:pid> <http://www.umbel.org/specifications/vocabulary#isLike> <http://lobid.org/resource/HT016652002>.
-

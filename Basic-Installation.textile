@@ -1,3 +1,5 @@
+{toc}
+
 "Basic Installation":https://github.com/edoweb/regal/wiki/Basic-Installation
 "OAI-PMH Installation":https://github.com/edoweb/regal/wiki/Oai-PmhInstallation
 "Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
@@ -106,5 +108,10 @@ h2. Update from local branch
 
 bc.. cd /opt/regal/bin
 ./install.sh -u local
+
+h1. Install OAI-PMH and regal-sync
+
+"OAI-PMH Installation":https://github.com/edoweb/regal/wiki/Oai-PmhInstallation
+"Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
 
 p. "Top":https://github.com/edoweb/regal/wiki/home
