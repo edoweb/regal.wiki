@@ -88,6 +88,10 @@ bc.. curl -i -u admin:admin -XPOST http://localhost/utils/index/test:1234;echo
 
 h2. Integration Test
 
+Edit host and password
+
+bc.. editor /opt/regal/src/regal-tests/src/test/resources/test.properties
+
 bc.. cd /opt/regal/src/regal-tests
 
 bc.. mvn -Dtest=IntegrationTests test
