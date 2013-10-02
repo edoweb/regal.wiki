@@ -1,5 +1,5 @@
 {toc}
-
+test
 "Basic Installation":https://github.com/edoweb/regal/wiki/Basic-Installation
 "OAI-PMH Installation":https://github.com/edoweb/regal/wiki/PROAI-Installation
 "Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
