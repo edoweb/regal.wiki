@@ -21,7 +21,7 @@ h2. Download
 Download "regal-installer.tar.gz":https://raw.github.com/edoweb/regal/master/regal-installer.tar.gz
 
 bc.. wget https://raw.github.com/edoweb/regal/master/regal-installer.tar.gz 
-tar -xzf regal-installer.tar.gz
+tar xzf regal-installer.tar.gz
 cd regal-installer
 
 h2. Edit 
@@ -51,15 +51,15 @@ p. *The install script will download a lot of maven artifacts. This will take so
 
 h2.  Make html readable for apache user
 
-bc.. chown -R www-data /opt/regal/html
+bc.. sudo chown -R www-data /opt/regal/html
 
 h2. Configure apache
 
-*mod_rewrite* and *mod_proxy* must be installed
+*mod_rewrite* and *mod_proxy* and on newer apaches *proxy_http* must be installed
 
-bc.. a2enmod rewrite proxy
+bc.. a2enmod rewrite proxy proxy_http
 
-bc.. ln -s /opt/regal/conf/site.conf /etc/apache2/vhosts.d/regal.conf
+bc.. sudo ln -s  /etc/apache2/sites-enabled/ /etc/apache2/vhosts.d; sudo ln -s /opt/regal/conf/site.conf /etc/apache2/vhosts.d/regal.conf
 
 p. *Restart*!
 
@@ -90,9 +90,7 @@ h2. Integration Test
 
 Edit host and password
 
-bc.. editor /opt/regal/src/regal-tests/src/test/resources/test.properties
-
-bc.. cd /opt/regal/src/regal-tests
+bc.. cd /opt/regal/src/regal-tests; editor /opt/regal/src/regal-tests/src/test/resources/test.properties
 
 bc.. mvn -Dtest=IntegrationTests test
 
