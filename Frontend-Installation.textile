@@ -62,12 +62,14 @@ RewriteRule ^/oai-pmh(.*) http://localhost:8080/oai-pmh$1 [P]
 
 h1. Install Drupal
 
-Download
+p. Download
+
 bc.. wget http://ftp.drupal.org/files/projects/drupal-7.23.tar.gz
 tar xzf drupal-7.23.tar.gz
 mv drupal-7.23 /opt/regal/drupal
 
-Configure
+p. Configure
+
 bc.. chmod a+w /opt/regal/drupal/sites/default
 cp /opt/regal/drupal/sites/default/default.settings.php  /opt/regal/drupal/sites/default/settings.php
 chmod a+w /opt/regal/drupal/sites/default/settings.php
@@ -77,16 +79,17 @@ CREATE DATABASE drupal;
 CREATE USER drupal IDENTIFIED BY 'admin';
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, LOCK TABLES, CREATE TEMPORARY TABLES ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY 'admin';
 
-Install
-p. Browse to Drupal and select *"Minimal Installation"*
+p. *Install*
+Browse to Drupal and select *"Minimal Installation"*
 
-Secure
+p. Secure
+
 bc.. chmod 755 /opt/regal/drupal/sites/default
 chmod 755 /opt/regal/drupal/sites/default/settings.php
 
 h1. Install regal-drupal
 
-Follow "these":https://github.com/edoweb/regal-drupal/blob/master/README.md instructions: "README.md":https://github.com/edoweb/regal-drupal/blob/master/README.md
+p. Follow "these":https://github.com/edoweb/regal-drupal/blob/master/README.md instructions: "README.md":https://github.com/edoweb/regal-drupal/blob/master/README.md
 
 h1. Remove/Reinstall Drupal
 
