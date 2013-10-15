@@ -1,5 +1,11 @@
 h1. Install Drupal
 
+Download
+bc.. wget http://ftp.drupal.org/files/projects/drupal-7.23.tar.gz
+tar xzf drupal-7.23.tar.gz
+mv drupal-7.23 /opt/regal/drupal
+
+Configure
 bc.. chmod a+w /opt/regal/drupal/sites/default
 cp /opt/regal/drupal/sites/default/default.settings.php  /opt/regal/drupal/sites/default/settings.php
 chmod a+w /opt/regal/drupal/sites/default/settings.php
@@ -9,12 +15,74 @@ CREATE DATABASE drupal;
 CREATE USER drupal IDENTIFIED BY 'admin';
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, LOCK TABLES, CREATE TEMPORARY TABLES ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY 'admin';
 
+Install
 p. Browse to Drupal and select *"Minimal Installation"*
 
+Secure
 bc.. chmod 755 /opt/regal/drupal/sites/default
 chmod 755 /opt/regal/drupal/sites/default/settings.php
 
 h1. Config Apache
+
+Example Config with to hosts:
+
+bc.. <VirtualHost *:80>
+        ServerName localhost
+        ServerAlias localhost
+        ServerAdmin admin@localhost
+    DocumentRoot /opt/regal/drupal
+    <Directory />
+    Options FollowSymLinks
+    AllowOverride None
+    </Directory>
+    <Directory "/opt/regal/drupal">
+               Options Indexes FollowSymLinks
+               AllowOverride All
+               Order allow,deny
+               Allow from all
+    </Directory>
+</VirtualHost>
+<VirtualHost *:80>
+    ServerName api.localhost
+    ServerAdmin admin@localhost
+    DocumentRoot /opt/regal/html
+    <Directory />
+        Options FollowSymLinks
+        AllowOverride None
+    </Directory>
+    <Directory "/opt/regal/html">
+               Options Indexes FollowSymLinks
+               AllowOverride All
+               Order allow,deny
+               Allow from all
+    </Directory>
+
+    ProxyRequests Off
+    ProxyPreserveHost On
+
+    <Proxy *>
+       Order deny,allow
+       Allow from all
+     </Proxy>
+
+
+RewriteEngine on
+
+RewriteRule ^/fedora(.*) http://localhost:8080/fedora$1 [P]
+RewriteRule ^/resource(.*) http://localhost:8080/api/resource$1 [P]
+RewriteRule ^/utils(.*)  http://localhost:8080/api/utils$1 [P]
+RewriteRule ^/journal(.*) http://localhost:8080/api/resource$1?type=journal [P]
+RewriteRule ^/monograph(.*) http://localhost:8080/api/resource$1?type=monograph [P]
+RewriteRule ^/webpage(.*) http://localhost:8080/api/resource$1?type=webpage [P]
+RewriteRule ^/volume(.*)  http://localhost:8080/api/resource$1?type=volume [P]
+RewriteRule ^/version(.*)  http://localhost:8080/api/resource$1?type=version [P]
+RewriteRule ^/file(.*)  http://localhost:8080/api/resource$1?type=file [P]
+RewriteRule ^/issue(.*)  http://localhost:8080/api/resource$1?type=issue [P]
+RewriteRule ^/article(.*)  http://localhost:8080/api/resource$1?type=article [P]
+RewriteRule ^/supplement(.*)  http://localhost:8080/api/resource$1?type=supplement [P]
+RewriteRule ^/oai-pmh(.*) http://localhost:8080/oai-pmh$1 [P] 
+
+</VirtualHost>
 
 h1. Install regal-drupal
 
