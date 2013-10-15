@@ -86,8 +86,10 @@ chmod 755 /opt/regal/drupal/sites/default/settings.php
 
 h1. Install regal-drupal
 
+Follow "these":https://github.com/edoweb/regal-drupal/blob/master/README.md instructions: "README.md":https://github.com/edoweb/regal-drupal/blob/master/README.md
 
 h1. Remove/Reinstall Drupal
+
 To remove or reinstall drupal simpley delete the drupal directory and drop the database
 bc.. rm -rf /opt/regal/drupal;
 mysql -u root -p
