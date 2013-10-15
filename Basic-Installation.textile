@@ -7,7 +7,9 @@
 h1. Ubuntu server installation
 
 h2. Required
- 
+
+See complete install protocol for ubuntu server 12.04
+
 - apache2  
 - mod_proxy 
 - mod_rewrite
@@ -59,7 +61,7 @@ h2. Configure apache
 
 bc.. a2enmod rewrite proxy proxy_http
 
-bc.. sudo ln -s  /etc/apache2/sites-enabled/ /etc/apache2/vhosts.d; sudo ln -s /opt/regal/conf/site.conf /etc/apache2/vhosts.d/regal.conf
+bc.. sudo ln -s /opt/regal/conf/site.conf /etc/apache2/vhosts.d/regal.conf
 
 p. *Restart*!
 
@@ -90,7 +92,8 @@ h2. Integration Test
 
 Edit host and password
 
-bc.. cd /opt/regal/src/regal-tests; editor /opt/regal/src/regal-tests/src/test/resources/test.properties
+bc.. cd /opt/regal/src/regal-tests; 
+editor /opt/regal/src/regal-tests/src/test/resources/test.properties
 
 bc.. mvn -Dtest=IntegrationTests test
 
