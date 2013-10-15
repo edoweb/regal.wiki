@@ -112,5 +112,6 @@ h1. Install OAI-PMH and regal-sync
 
 "OAI-PMH Installation":https://github.com/edoweb/regal/wiki/PROAI-Installation
 "Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
+"Frontend Installation":https://github.com/edoweb/regal/wiki/Frontend-Installation
 
 p. "Top":https://github.com/edoweb/regal/wiki/home
