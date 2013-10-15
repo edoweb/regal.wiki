@@ -1,4 +1,5 @@
 h1. Install Drupal
+
 bc.. chmod a+w /opt/regal/drupal/sites/default
 cp /opt/regal/drupal/sites/default/default.settings.php  /opt/regal/drupal/sites/default/settings.php
 chmod a+w /opt/regal/drupal/sites/default/settings.php
