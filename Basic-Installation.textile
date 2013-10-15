@@ -70,6 +70,15 @@ bc.. sudo /etc/init.d/apache2 restart
 p. *Ready ?!*
 Navigate to http://localhost
 
+h2. Integration Test
+
+Edit host and password
+
+bc.. cd /opt/regal/src/regal-tests; 
+editor /opt/regal/src/regal-tests/src/test/resources/test.properties
+
+bc.. mvn -Dtest=IntegrationTests test
+
 h2. Manual Test
 
 p. Create an object
@@ -87,15 +96,6 @@ bc.. curl -i -uadmin:admin -XPUT http://localhost/resource/test:1234/metadata -d
 p. Index the test object
 
 bc.. curl -i -u admin:admin -XPOST http://localhost/utils/index/test:1234;echo
-
-h2. Integration Test
-
-Edit host and password
-
-bc.. cd /opt/regal/src/regal-tests; 
-editor /opt/regal/src/regal-tests/src/test/resources/test.properties
-
-bc.. mvn -Dtest=IntegrationTests test
 
 h1. Update from source
 
