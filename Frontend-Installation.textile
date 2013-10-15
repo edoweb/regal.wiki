@@ -1,0 +1,23 @@
+h1. Install Drupal
+bc.. chmod a+w /opt/regal/drupal/sites/default
+cp /opt/regal/drupal/sites/default/default.settings.php  /opt/regal/drupal/sites/default/settings.php
+chmod a+w /opt/regal/drupal/sites/default/settings.php
+
+bc..  mysql -u root -p
+CREATE DATABASE drupal;
+CREATE USER drupal IDENTIFIED BY 'admin';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, LOCK TABLES, CREATE TEMPORARY TABLES ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY 'admin';
+
+p. Browse to Drupal and select *"Minimal Installation"*
+
+bc.. chmod 755 /opt/regal/drupal/sites/default
+chmod 755 /opt/regal/drupal/sites/default/settings.php
+
+h1. Config Apache
+
+h1. Install regal-drupal
+
+bc.. DROP DATABASE drupal;
+CREATE DATABASE drupal;
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, LOCK TABLES, CREATE TEMPORARY TABLES ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY 'admin';
+h1. Remove Drupal
