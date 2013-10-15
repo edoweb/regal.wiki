@@ -1,4 +1,4 @@
-sudo apt-get install apache2
+bc.. sudo apt-get install apache2
 ...Download jdk ...
 tar -xzf jdk-7u40-linux-x64.tar.gz 
 mv jdk1.7.0_40/ /opt/
