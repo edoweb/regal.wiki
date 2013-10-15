@@ -8,7 +8,7 @@ Regal - repository and graph-based api for library data
 
 "Build":https://github.com/edoweb/regal/wiki/build
 
-
+*Installation*
 * "Backend Installation":https://github.com/edoweb/regal/wiki/Basic-Installation
 * "Frontend Installation":https://github.com/edoweb/regal/wiki/Frontend-Installation
 * "OAI-PMH Installation":https://github.com/edoweb/regal/wiki/PROAI-Installation
