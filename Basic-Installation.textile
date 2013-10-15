@@ -1,9 +1,3 @@
-{toc}
-
-"Basic Installation":https://github.com/edoweb/regal/wiki/Basic-Installation
-"OAI-PMH Installation":https://github.com/edoweb/regal/wiki/PROAI-Installation
-"Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
-
 h1. Ubuntu server installation
 
 h2. Required
