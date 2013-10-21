@@ -20,47 +20,36 @@ bc.. <VirtualHost *:80>
                Allow from all
     </Directory>
 </VirtualHost>
+
 <VirtualHost *:80>
     ServerName api.localhost
+    ServerAlias api.localhost
     ServerAdmin admin@localhost
     DocumentRoot /opt/regal/html
-    <Directory />
-        Options FollowSymLinks
-        AllowOverride None
-    </Directory>
     <Directory "/opt/regal/html">
                Options Indexes FollowSymLinks
                AllowOverride All
                Order allow,deny
                Allow from all
     </Directory>
-
-    ProxyRequests Off
     ProxyPreserveHost On
+    RewriteEngine on
 
-    <Proxy *>
-       Order deny,allow
-       Allow from all
-     </Proxy>
+    RewriteRule ^/fedora(.*) http://localhost:8080/fedora$1 [P]
+    RewriteRule ^/resource(.*) http://localhost:8080/api/resource$1 [P]
+    RewriteRule ^/utils(.*)  http://localhost:8080/api/utils$1 [P]
 
-
-RewriteEngine on
-
-RewriteRule ^/fedora(.*) http://localhost:8080/fedora$1 [P]
-RewriteRule ^/resource(.*) http://localhost:8080/api/resource$1 [P]
-RewriteRule ^/utils(.*)  http://localhost:8080/api/utils$1 [P]
-RewriteRule ^/journal(.*) http://localhost:8080/api/resource$1?type=journal [P]
-RewriteRule ^/monograph(.*) http://localhost:8080/api/resource$1?type=monograph [P]
-RewriteRule ^/webpage(.*) http://localhost:8080/api/resource$1?type=webpage [P]
-RewriteRule ^/volume(.*)  http://localhost:8080/api/resource$1?type=volume [P]
-RewriteRule ^/version(.*)  http://localhost:8080/api/resource$1?type=version [P]
-RewriteRule ^/file(.*)  http://localhost:8080/api/resource$1?type=file [P]
-RewriteRule ^/issue(.*)  http://localhost:8080/api/resource$1?type=issue [P]
-RewriteRule ^/article(.*)  http://localhost:8080/api/resource$1?type=article [P]
-RewriteRule ^/supplement(.*)  http://localhost:8080/api/resource$1?type=supplement [P]
-RewriteRule ^/oai-pmh(.*) http://localhost:8080/oai-pmh$1 [P] 
-
+    <Proxy http://localhost:ELASTICSEARCH_PORT>
+       <Limit POST PUT DELETE>
+           order deny,allow
+           deny from all
+           allow from 127.0.0.1 127.0.0.1 #your IP
+      </Limit>
+    </Proxy>
+    ProxyPass /search http://localhost:9200
+    ProxyPassReverse /search /search http://localhost:9200
 </VirtualHost>
+
 
 h1. Install Drupal
 
