@@ -2,7 +2,7 @@ h1. Config Apache
 
 Example Config with two hosts:
 
-bc.. Add 127.0.0.1 api.localhost to /etc/hosts
+Add @127.0.0.1 api.localhost@ to /etc/hosts
  
 bc.. <VirtualHost *:80>
         ServerName localhost
