@@ -94,6 +94,16 @@ bc.. cd /opt/regal/src/regal-tests; editor /opt/regal/src/regal-tests/src/test/r
 
 bc.. mvn -Dtest=IntegrationTests test
 
+h1. Enable Md5 Checksums
+
+Change /opt/regal/fedora/server/config/fedora.fcfg
+
+bc..  <param name="autoChecksum" value="false">
+
+p. to
+
+bc..  <param name="autoChecksum" value="true">
+
 h1. Update from source
 
 h2. Update to newest release
