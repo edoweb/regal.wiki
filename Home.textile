@@ -1,6 +1,6 @@
 !https://raw.github.com/edoweb/regal/gh-pages/img/logo.png!
 
-Regal - repository and graph-based api for library data
+Regal - repository for electronic documents and bibliographic data
 
 *Version 0.2.0*
 
@@ -8,11 +8,11 @@ Regal - repository and graph-based api for library data
 
 "Build":https://github.com/edoweb/regal/wiki/build
 
-
-"Installation":https://github.com/edoweb/regal/wiki/Basic-Installation
+*Installation*
+* "Backend Installation":https://github.com/edoweb/regal/wiki/Basic-Installation
+* "Frontend Installation":https://github.com/edoweb/regal/wiki/Frontend-Installation
 * "OAI-PMH Installation":https://github.com/edoweb/regal/wiki/PROAI-Installation
 * "Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
-
 
 "API":https://github.com/edoweb/regal/wiki/api
 

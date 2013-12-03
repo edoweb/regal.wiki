@@ -1,0 +1,96 @@
+h1. Config Apache
+
+Example Config with two hosts:
+
+Add @127.0.0.1 api.localhost@ to /etc/hosts
+ 
+bc.. <VirtualHost *:80>
+        ServerName localhost
+        ServerAlias localhost
+        ServerAdmin admin@localhost
+    DocumentRoot /opt/regal/drupal
+    <Directory />
+    Options FollowSymLinks
+    AllowOverride None
+    </Directory>
+    <Directory "/opt/regal/drupal">
+               Options Indexes FollowSymLinks
+               AllowOverride All
+               Order allow,deny
+               Allow from all
+    </Directory>
+</VirtualHost>
+
+<VirtualHost *:80>
+    ServerName api.localhost
+    ServerAlias api.localhost
+    ServerAdmin admin@localhost
+    DocumentRoot /opt/regal/html
+    <Directory "/opt/regal/html">
+               Options Indexes FollowSymLinks
+               AllowOverride All
+               Order allow,deny
+               Allow from all
+    </Directory>
+    ProxyPreserveHost On
+    RewriteEngine on
+
+    RewriteRule ^/fedora(.*) http://localhost:8080/fedora$1 [P]
+    RewriteRule ^/resource(.*) http://localhost:8080/api/resource$1 [P]
+    RewriteRule ^/utils(.*)  http://localhost:8080/api/utils$1 [P]
+
+    <Proxy http://localhost:ELASTICSEARCH_PORT>
+       <Limit POST PUT DELETE>
+           order deny,allow
+           deny from all
+           allow from 127.0.0.1 127.0.0.1 #your IP
+      </Limit>
+    </Proxy>
+    ProxyPass /search http://localhost:9200
+    ProxyPassReverse /search /search http://localhost:9200
+</VirtualHost>
+
+
+h1. Install Drupal
+
+p. Download
+
+bc.. wget http://ftp.drupal.org/files/projects/drupal-7.23.tar.gz
+tar xzf drupal-7.23.tar.gz
+mv drupal-7.23 /opt/regal/drupal
+
+p. Configure
+
+bc.. chmod a+w /opt/regal/drupal/sites/default
+cp /opt/regal/drupal/sites/default/default.settings.php  /opt/regal/drupal/sites/default/settings.php
+chmod a+w /opt/regal/drupal/sites/default/settings.php
+
+bc..  mysql -u root -p
+CREATE DATABASE drupal;
+CREATE USER drupal IDENTIFIED BY 'admin';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, LOCK TABLES, CREATE TEMPORARY TABLES ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY 'admin';
+
+p. *Install*
+Browse to Drupal http://localhost and select *"Minimal Installation"*
+
+p. Secure
+
+bc.. chmod 755 /opt/regal/drupal/sites/default
+chmod 755 /opt/regal/drupal/sites/default/settings.php
+
+h1. Install regal-drupal
+
+p. Follow "these":https://github.com/edoweb/regal-drupal/blob/master/README.md instructions: "README.md":https://github.com/edoweb/regal-drupal/blob/master/README.md
+
+h1. Remove/Reinstall Drupal
+
+p. To remove or reinstall drupal simpley delete the drupal directory and drop the database
+
+bc.. rm -rf /opt/regal/drupal;
+mysql -u root -p
+DROP DATABASE drupal;
+
+p. To recreate the database. 
+
+bc.. CREATE DATABASE drupal;
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, LOCK TABLES, CREATE TEMPORARY TABLES ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY 'admin';

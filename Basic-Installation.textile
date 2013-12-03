@@ -1,13 +1,9 @@
-{toc}
-
-"Basic Installation":https://github.com/edoweb/regal/wiki/Basic-Installation
-"OAI-PMH Installation":https://github.com/edoweb/regal/wiki/PROAI-Installation
-"Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
-
 h1. Ubuntu server installation
 
 h2. Required
- 
+
+"See complete install protocol for ubuntu server 12.04":https://github.com/edoweb/regal/wiki/Ubuntu-Server-12.04-Preparations
+
 - apache2  
 - mod_proxy 
 - mod_rewrite
@@ -50,7 +46,7 @@ sudo chown -R user /opt/regal
 chmod u+x install.sh
 ./install.sh
 
-p. *The install script will download a lot of maven artifacts. This will take some time.*
+p. *The install script will download a massive bunch of maven artifacts. This will take some time.*
 *Troubleshooting: "build":https://github.com/edoweb/regal/wiki/build  first*
 
 h2.  Make html readable for apache user
@@ -63,8 +59,10 @@ h2. Configure apache
 
 bc.. a2enmod rewrite proxy proxy_http
 
+
 bc.. sudo ln -s  /etc/apache2/sites-enabled/ /etc/apache2/vhosts.d;
 sudo ln -s /opt/regal/conf/site.conf /etc/apache2/vhosts.d/regal.conf
+
 
 p. *Restart*!
 
@@ -72,6 +70,15 @@ bc.. sudo /etc/init.d/apache2 restart
 
 p. *Ready ?!*
 Navigate to http://localhost
+
+h2. Integration Test
+
+Edit host and password
+
+bc.. cd /opt/regal/src/regal-tests; 
+editor /opt/regal/src/regal-tests/src/test/resources/test.properties
+
+bc.. mvn -Dtest=IntegrationTests test
 
 h2. Manual Test
 
@@ -90,6 +97,7 @@ bc.. curl -i -uadmin:admin -XPUT http://localhost/resource/test:1234/metadata -d
 p. Index the test object
 
 bc.. curl -i -u admin:admin -XPOST http://localhost/utils/index/test:1234;echo
+
 
 h2. Integration Test
 
@@ -138,5 +146,6 @@ h1. Install OAI-PMH and regal-sync
 
 "OAI-PMH Installation":https://github.com/edoweb/regal/wiki/PROAI-Installation
 "Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
+"Frontend Installation":https://github.com/edoweb/regal/wiki/Frontend-Installation
 
 p. "Top":https://github.com/edoweb/regal/wiki/home
