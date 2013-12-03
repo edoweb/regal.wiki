@@ -16,6 +16,8 @@ mvn assembly:assembly
 
 h1. Test
 
-Please "install Regal":https://github.com/edoweb/regal/wiki/Basic-Installation. Then run "regal-tests":https://github.com/edoweb/regal/wiki/Basic-Installation#integration-test.
+Please "install Regal":https://github.com/edoweb/regal/wiki/Basic-Installation. Then run "regal-tests":https://github.com/edoweb/regal/wiki/Basic-Installation#integration-test with
+
+bc.. mvn -Dtest=IntegrationTests test
 
 p. "Top":https://github.com/edoweb/regal/wiki/home

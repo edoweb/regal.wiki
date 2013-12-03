@@ -35,6 +35,10 @@ ARCHIVE_PASSWORD=admin
 EMAIL=admin@localhost
 TOMCAT_PORT=8080
 ELASTICSEARCH_PORT=9200
+BACKEND=api.$SERVER
+FRONTEND=$SERVER
+URNBASE=http://$FRONTEND/resource/
+IP=127.0.0.1
 
 
 h2. Execute
@@ -59,7 +63,8 @@ h2. Configure apache
 
 bc.. a2enmod rewrite proxy proxy_http
 
-bc.. sudo ln -s  /etc/apache2/sites-enabled/ /etc/apache2/vhosts.d; sudo ln -s /opt/regal/conf/site.conf /etc/apache2/vhosts.d/regal.conf
+bc.. sudo ln -s  /etc/apache2/sites-enabled/ /etc/apache2/vhosts.d;
+sudo ln -s /opt/regal/conf/site.conf /etc/apache2/vhosts.d/regal.conf
 
 p. *Restart*!
 
@@ -90,7 +95,8 @@ h2. Integration Test
 
 Edit host and password
 
-bc.. cd /opt/regal/src/regal-tests; editor /opt/regal/src/regal-tests/src/test/resources/test.properties
+bc.. cd /opt/regal/src/regal-tests 
+editor /opt/regal/src/regal-tests/src/test/resources/test.properties
 
 bc.. mvn -Dtest=IntegrationTests test
 
@@ -108,8 +114,15 @@ h1. Update from source
 
 h2. Update to newest release
 
-bc.. cd /opt/regal/bin
-./install.sh -u 
+bc.. cd /opt/regal/src
+git pull
+git checkout master
+cd /opt/regal/bin
+cp -r /opt/regal/src/regal-installer/templates .
+cp -r /opt/regal/src/regal-installer/install.sh .
+cp -r /opt/regal/src/regal-installer/update.sh .
+./update.sh
+./install.sh -u local
 
 h2. Update to newest snapshot
 
