@@ -60,8 +60,7 @@ h2. Configure apache
 bc.. a2enmod rewrite proxy proxy_http
 
 
-bc.. sudo ln -s  /etc/apache2/sites-enabled/ /etc/apache2/vhosts.d;
-sudo ln -s /opt/regal/conf/site.conf /etc/apache2/vhosts.d/regal.conf
+bc.. sudo ln -s /opt/regal/conf/site.conf /etc/apache2/sites-enabled/ 
 
 
 p. *Restart*!
