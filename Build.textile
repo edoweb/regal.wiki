@@ -20,4 +20,9 @@ Please "install Regal":https://github.com/edoweb/regal/wiki/Basic-Installation. 
 
 bc.. mvn -Dtest=IntegrationTests test
 
+h1. Deployment
+
+bc.. mvn deploy -Dlocalrepo=/path/to/local/repo/edoweb.github.com/
+
 p. "Top":https://github.com/edoweb/regal/wiki/home
+

@@ -55,9 +55,10 @@ h1. Install Drupal
 
 p. Download
 
-bc.. wget http://ftp.drupal.org/files/projects/drupal-7.23.tar.gz
-tar xzf drupal-7.23.tar.gz
-mv drupal-7.23 /opt/regal/drupal
+bc.. wget http://ftp.drupal.org/files/projects/drupal-7.26.tar.gz
+tar xzf drupal-7.26.tar.gz
+mv drupal-7.26 /opt/regal
+ln -s /opt/regal/drupal-7.26 /opt/regal/drupal
 
 p. Configure
 
@@ -94,3 +95,40 @@ p. To recreate the database.
 
 bc.. CREATE DATABASE drupal;
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, LOCK TABLES, CREATE TEMPORARY TABLES ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY 'admin';
+
+h1. Update Drupal
+
+See: https://drupal.org/node/1494290
+
+1. Make a backup of your Drupal instance.
+
+bc.. mysqldump -u root -p drupal > drupal-`date`.sql
+
+p. Restore command is
+
+bc.. mysql -u root -p drupal < drupal-`date`.sql
+
+p. 2. Download the latest release of your current Drupal version.
+    Extract the [tar ball or zip] Drupal package.
+    
+bc.. curl http//ftp.drupal.org/files/projects/drupal-7.26.tar.gz |tar xz
+    
+p. 3. Set your site on maintenance mode http://www.ostraining.com/blog/drupal/how-to-put-drupal-7-in-maintenance-mode/
+
+4. Delete all the files & folders inside your original Drupal instance except for /sites folder and any custom files you added elsewhere.
+Copy all the folders and files except /sites from inside the extracted Drupal package [tar ball or zip package] into your original Drupal instance. If the update release includes changes to settings.php replace old settings.php in .../sites/default/ with the new one, and edit site-specific entries (eg database name, user, and password) If you modified files such as .htaccess or robots.txt re-apply those changes to the new files. 
+
+bc.. mv drupal-7.26 /opt/regal
+rm -rf /opt/regal/drupal-7.26/sites
+cp -r /opt/regal/drupal/sites /opt/regal/drupal-7.26/
+rm  /opt/regal/drupal
+ln -s /opt/regal/drupal-7.26/ /opt/regal/drupal
+
+p. 5. Login to your site as administrator or as user no 1
+
+6. Run update.php by navigating to http://localhost/update.php
+
+7. Follow the process to update your Drupal instance
+
+8. Disable maintenance mode
+
