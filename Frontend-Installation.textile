@@ -132,3 +132,23 @@ p. 5. Login to your site as administrator or as user no 1
 
 8. Disable maintenance mode
 
+h1. Drush
+
+p. Installation
+
+bc.. 
+sudo su
+apt-get install php-pear
+pear channel-discover pear.drush.org
+pear install drush/drush
+drush version
+
+p. System Update
+
+bc.. cd /opt/regal/drupal
+drush rf
+drush up
+
+
+
+
