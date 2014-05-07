@@ -2,7 +2,7 @@
 
 Regal - repository for electronic documents and bibliographic data
 
-*Version 0.3.0*
+*Version 0.4.0*
 
 "About":https://github.com/edoweb/regal/wiki/about
 
