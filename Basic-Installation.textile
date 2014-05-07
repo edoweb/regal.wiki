@@ -14,11 +14,15 @@ h2. Required
 
 h2. Download
 
-Download "regal-installer.tar.gz":https://raw.github.com/edoweb/regal/master/regal-installer.tar.gz
+Prepare install dir and download source.
 
-bc.. wget https://raw.github.com/edoweb/regal/master/regal-installer.tar.gz 
-tar xzf regal-installer.tar.gz
-cd regal-installer
+bc.. mkdir -p /opt/regal/bin
+sudo chown -R user /opt/regal
+cd /opt/regal
+git clone http://github.com/edoweb/regal.git src
+cd /opt/regal/bin
+cp -r /opt/regal/src/regal-installer/* .
+mv variables.conf.tmpl variables.conf
 
 h2. Edit 
 
@@ -39,12 +43,7 @@ IP=127.0.0.1
 
 h2. Execute
 
-p. Please create the target dir and give it to your user *don't execute the script as root or sudo*
-
-bc.. sudo mkdir /opt/regal
-sudo chown -R user /opt/regal
-chmod u+x install.sh
-./install.sh
+bc.. ./install.sh
 
 p. *The install script will download a massive bunch of maven artifacts. This will take some time.*
 *Troubleshooting: "build":https://github.com/edoweb/regal/wiki/build  first*
@@ -67,8 +66,29 @@ p. *Restart*!
 
 bc.. sudo /etc/init.d/apache2 restart
 
+p. *Enable Md5 Checksums*
+
+Change /opt/regal/fedora/server/config/fedora.fcfg
+
+bc..  <param name="autoChecksum" value="false">
+
+p. to
+
+bc..  <param name="autoChecksum" value="true">
+
+p. Restart Tomcat
+
+bc.. /opt/regal/fedora/tomcat/bin/shutdown.sh
+/opt/regal/fedora/tomcat/bin/startup.sh
+
+p. Start elasticsearch
+
+bc.. cd /opt/regal/bin
+nohup /opt/regal/elasticsearch/bin/elasticsearch &
+
+
 p. *Ready ?!*
-Navigate to http://localhost
+Navigate to http://api.localhost
 
 h2. Integration Test
 
@@ -83,19 +103,19 @@ h2. Manual Test
 
 p. Create an object
 
-bc.. curl -i -uadmin:admin -XPUT http://localhost/resource/test:1234 -d '{"type":"monograph"}' -H "Content-Type:application/json";echo
+bc.. curl -i -uadmin:admin -XPUT http://api.localhost/resource/test:1234 -d '{"type":"monograph"}' -H "Content-Type:application/json";echo
 
 p. Upload a test file
 
-bc.. curl -i -uadmin:admin -XPUT http://localhost/resource/test:1234/data --form "data=@test.pdf" --form "type=application/pdf" --form "label=putTheFileNameInHere" -H "Content-Type:multipart/mixed";echo
+bc.. curl -i -uadmin:admin -XPUT http://api.localhost/resource/test:1234/data --form "data=@test.pdf" --form "type=application/pdf" --form "label=putTheFileNameInHere" -H "Content-Type:multipart/mixed";echo
 
 p. Upload example metadata
 
-bc.. curl -i -uadmin:admin -XPUT http://localhost/resource/test:1234/metadata -d'<test:1234> <http://iflastandards.info/ns/isbd/elements/P1004> "Title of the resource"^^<http://www.w3.org/2001/XMLSchema#string> .' -H "Content-Type:text/plain";echo
+bc.. curl -i -uadmin:admin -XPUT http://api.localhost/resource/test:1234/metadata -d'<test:1234> <http://iflastandards.info/ns/isbd/elements/P1004> "Title of the resource"^^<http://www.w3.org/2001/XMLSchema#string> .' -H "Content-Type:text/plain";echo
 
 p. Index the test object
 
-bc.. curl -i -u admin:admin -XPOST http://localhost/utils/index/test:1234;echo
+bc.. curl -i -u admin:admin -XPOST http://api.localhost/utils/index/test:1234;echo
 
 h2. Integration Test
 
@@ -106,28 +126,15 @@ editor /opt/regal/src/regal-tests/src/test/resources/test.properties
 
 bc.. mvn -Dtest=IntegrationTests test
 
-h1. Enable Md5 Checksums
-
-Change /opt/regal/fedora/server/config/fedora.fcfg
-
-bc..  <param name="autoChecksum" value="false">
-
-p. to
-
-bc..  <param name="autoChecksum" value="true">
-
 h1. Update from source
 
-h2. Update to newest release
+h2. Update to newest release 0.4.0
 
 bc.. cd /opt/regal/src
 git pull
 git checkout master
 cd /opt/regal/bin
-cp -r /opt/regal/src/regal-installer/templates .
-cp -r /opt/regal/src/regal-installer/install.sh .
-cp -r /opt/regal/src/regal-installer/update.sh .
-./update.sh
+cp -r /opt/regal/src/regal-installer/ .
 ./install.sh -u local
 
 h2. Update to newest snapshot
