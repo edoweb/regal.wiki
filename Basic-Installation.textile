@@ -61,6 +61,12 @@ bc.. a2enmod rewrite proxy proxy_http
 
 bc.. sudo ln -s /opt/regal/conf/site.conf /etc/apache2/sites-enabled/ 
 
+h2. Edit /etc/hosts (only needed if using localhost)
+
+Make sure that the following line exists in /etc/hosts
+
+bc.. 127.0.1.1	localhost api.localhost
+
 
 p. *Restart*!
 
