@@ -10,7 +10,6 @@ sudo update-alternatives --install "/usr/bin/javac" "javac" "/opt/jdk/bin/javac"
 sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/opt/jdk/bin/javaws" 1
 sudo update-alternatives --install "/usr/bin/jar" "jar" "/opt/jdk/bin/jar" 1
 sudo update-alternatives --set "/usr/bin/java" "java" "/opt/jdk/bin/java" 1
-sudo update-alternatives --set "java" "/opt/jdk/bin/java" 1
 sudo update-alternatives --set "java" "/opt/jdk/bin/java" 
 sudo update-alternatives --set "javac" "/opt/jdk/bin/javac" 
 sudo update-alternatives --set "jar" "/opt/jdk/bin/jar"
