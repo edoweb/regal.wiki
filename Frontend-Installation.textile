@@ -55,10 +55,10 @@ h1. Install Drupal
 
 p. Download
 
-bc.. wget http://ftp.drupal.org/files/projects/drupal-7.26.tar.gz
-tar xzf drupal-7.26.tar.gz
-mv drupal-7.26 /opt/regal
-ln -s /opt/regal/drupal-7.26 /opt/regal/drupal
+bc.. wget http://ftp.drupal.org/files/projects/drupal-7.29.tar.gz
+tar xzf drupal-7.29.tar.gz
+mv drupal-7.29 /opt/regal
+ln -s /opt/regal/drupal-7.29 /opt/regal/drupal
 
 p. Configure
 
