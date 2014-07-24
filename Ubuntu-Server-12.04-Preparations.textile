@@ -1,10 +1,10 @@
 bc.. 
 ...Download jdk ...
-tar -xzf jdk-7u40-linux-x64.tar.gz 
+tar -xzf jdk-8u5-linux-x64.tar.gz
 mv jdk1.7.0_40/ /opt/
 cd /opt/
 ls
-ln -s jdk1.7.0_40/ jdk
+ln -s jdk-8u5/ jdk
 sudo update-alternatives --install "/usr/bin/java" "java" "/opt/jdk/bin/java" 1
 sudo update-alternatives --install "/usr/bin/javac" "javac" "/opt/jdk/bin/javac" 1
 sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/opt/jdk/bin/javaws" 1

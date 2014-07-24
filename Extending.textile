@@ -1,6 +1,6 @@
 h1. Writing a Regal Extension 
 
-Regal provides a framework for mirroring repositories. Examples can be found in "github":http://github.com/edoweb/regal/, e.g. "dipp-sync":https://github.com/edoweb/regal/tree/master/dipp-sync , "opus-sync":https://github.com/edoweb/regal/tree/master/opus-sync
+Regal provides a framework for mirroring repositories. Examples can be found in "github":http://github.com/edoweb/regal-import/, e.g. "dipp-sync":https://github.com/edoweb/regal-import/tree/master/dipp-sync , "opus-sync":https://github.com/edoweb/regal-import/tree/master/opus-sync
 
 A regal-extension can be created using the regal-sync-archetype
 
@@ -14,7 +14,7 @@ p. You will be prompted for a artifactName, e.g. regal-testProject
 h2. Write a Downloader
 
 A downloader implements the de.nrw.hbz.regal.sync.ingest.DownloaderInterface or extends the abstract class de.nrw.hbz.regal.sync.ingest.Downloader.
-The abstract class Downloader provides a standard Download-Logic. All you have to do is to write a routine for the download of single object identified by an id. The object must be stored in the downloadDirectory.
+The abstract class Downloader provides a standard Download-Logic. All you have to do is to write a routine for the download of a single object identified by an id. The object must be stored in the downloadDirectory.
 
 bc.. protected abstract void downloadObject(File downloadDirectory, String pid);
 
@@ -36,7 +36,6 @@ public abstract void delete(String pid);
 public abstract void update(DigitalEntity dtlBean);
 public abstract void init(String host, String user, String password, String namespace);
 
-p. The actual work i
 
 h2. Write a Mapper (Optional)
 
@@ -45,15 +44,15 @@ If your items are not within the "lobid":http://lobid.org database you have to w
 
 h3. Dipp Mapper
 
-Java: "DippMapping.java":https://github.com/edoweb/regal/blob/master/dipp-sync/src/main/java/de/nrw/hbz/regal/sync/ingest/DippMapping.java
-Flux Flow: "dipp-qdc-to-lobid.flux":https://github.com/edoweb/regal/blob/master/dipp-sync/src/main/resources/dipp-qdc-to-lobid.flux
-Morph Mapping: "dipp-qdc-to-lobid.xml":https://github.com/edoweb/regal/blob/master/dipp-sync/src/main/resources/dipp-qdc-to-lobid.xml
+Java: "DippMapping.java":https://github.com/edoweb/regal-import/blob/master/dipp-sync/src/main/java/de/nrw/hbz/regal/sync/ingest/DippMapping.java
+Flux Flow: "dipp-qdc-to-lobid.flux":https://github.com/edoweb/regal-import/blob/master/dipp-sync/src/main/resources/dipp-qdc-to-lobid.flux
+Morph Mapping: "dipp-qdc-to-lobid.xml":https://github.com/edoweb/regal-import/blob/master/dipp-sync/src/main/resources/dipp-qdc-to-lobid.xml
 
 h3. Opus Mapper
 
-Java: "OpusMapping.java":https://github.com/edoweb/regal/blob/master/opus-sync/src/main/java/de/nrw/hbz/regal/sync/ingest/OpusMapping.java
-Flux Flow: "opus-xmetadissplus-to-lobid.flux":https://github.com/edoweb/regal/blob/master/opus-sync/src/main/resources/opus-xmetadissplus-to-lobid.flux
-Morph Mapping: "opus-xmetadissplus-to-lobid.xml":https://github.com/edoweb/regal/blob/master/opus-sync/src/main/resources/opus-xmetadissplus-to-lobid.xml
+Java: "OpusMapping.java":https://github.com/edoweb/regal-import/blob/master/opus-sync/src/main/java/de/nrw/hbz/regal/sync/ingest/OpusMapping.java
+Flux Flow: "opus-xmetadissplus-to-lobid.flux":https://github.com/edoweb/regal-import/blob/master/opus-sync/src/main/resources/opus-xmetadissplus-to-lobid.flux
+Morph Mapping: "opus-xmetadissplus-to-lobid.xml":https://github.com/edoweb/regal-import/blob/master/opus-sync/src/main/resources/opus-xmetadissplus-to-lobid.xml
 
 h2. Write a Config
 

@@ -10,47 +10,74 @@ h2. Required
 
 - maven3
 - git
-- java 6
+- java 8
 
 h2. Download
 
 Prepare install dir and download source.
 
-bc.. mkdir -p /opt/regal/bin
-sudo chown -R user /opt/regal
-cd /opt/regal
-git clone http://github.com/edoweb/regal.git src
-cd /opt/regal/bin
-cp -r /opt/regal/src/regal-installer/* .
+bc.. mkdir -p ~/opt/regal
+sudo chown -R user ~/opt/regal
+cd ~/opt/regal
+git clone http://github.com/edoweb/regal-install.git 
+cd ~/opt/regal/regal-install
 mv variables.conf.tmpl variables.conf
 
 h2. Edit 
 
 p. Edit variables.conf as you need e.g. 
 
-bc.. ARCHIVE_HOME=/opt/regal
+bc.. ARCHIVE_HOME=~/opt/regal
 SERVER=localhost
 ARCHIVE_USER=admin
 ARCHIVE_PASSWORD=admin
 EMAIL=admin@localhost
+TOMCAT_HOME=$ARCHIVE_HOME/fedora/tomcat
+TOMCAT_CONF=$TOMCAT_HOME/conf
 TOMCAT_PORT=8080
+ELASTICSEARCH_CONF=/etc/elasticsearch
 ELASTICSEARCH_PORT=9200
 BACKEND=api.$SERVER
 FRONTEND=$SERVER
 URNBASE=http://$FRONTEND/resource/
-IP=127.0.0.1
+IP=all
+PLAYPORT=9000
+VERSION=0.5.0-SNAPSHOT
+
+p. *Set BACKEND=api.$SERVER to BACKEND=localhost:9000 if you don't want to configure a api subdomaine on your machine. Leave out apache configuration in this case and speak to the regal-api directly over localhost:9000*
+
+h2. Configure
+
+p. This will prepare config files of your settings for all components
+
+bc.. ./configure.sh
 
 
-h2. Execute
+h2. Install
 
-bc.. ./install.sh
+p. This will install all components. For elasticsearch sudo is required. You can also install each component manually.
 
-p. *The install script will download a massive bunch of maven artifacts. This will take some time.*
-*Troubleshooting: "build":https://github.com/edoweb/regal/wiki/build  first*
+bc.. ./install-all.sh
 
-h2.  Make html readable for apache user
 
-bc.. sudo chown -R www-data /opt/regal/html
+p. install.all.sh calls the following scripts
+
+bc.. 
+./install-elasticsearch.sh 
+./install-fedora.sh 
+./install-play.sh
+./install-regal.api
+
+h2. Restart and apply all changes
+
+p. Copy all config files to the installed components
+
+bc.. ./copy-config.sh
+
+p. Restart all components
+
+bc.. ./restart-all.sh
+
 
 h2. Configure apache
 
@@ -65,7 +92,7 @@ h2. Edit /etc/hosts (only needed if using localhost)
 
 Make sure that the following line exists in /etc/hosts
 
-bc.. 127.0.1.1	localhost api.localhost
+bc.. 127.0.1.1	 localhost api.localhost
 
 
 p. *Restart*!
@@ -87,71 +114,49 @@ p. Restart Tomcat
 bc.. /opt/regal/fedora/tomcat/bin/shutdown.sh
 /opt/regal/fedora/tomcat/bin/startup.sh
 
-p. Start elasticsearch
-
-bc.. cd /opt/regal/bin
-nohup /opt/regal/elasticsearch/bin/elasticsearch &
-
 
 p. *Ready ?!*
 Navigate to http://api.localhost
 
 h2. Integration Test
 
-Edit host and password
+bc.. cd /opt/regal/regal-install
 
-bc.. cd /opt/regal/src/regal-tests; 
-editor /opt/regal/src/regal-tests/src/test/resources/test.properties
+bc.. ./run-integration-tests.sh
 
-bc.. mvn -Dtest=IntegrationTests test
-
-h2. Manual Test
+h2. Manual tests
 
 p. Create an object
 
-bc.. curl -i -uadmin:admin -XPUT http://api.localhost/resource/test:1234 -d '{"type":"monograph"}' -H "Content-Type:application/json";echo
+bc.. curl -i -uedoweb-admin:admin -XPUT api.localhost/resource/test:1234 -d'{"type":"monograph"}'
 
 p. Upload a test file
 
-bc.. curl -i -uadmin:admin -XPUT http://api.localhost/resource/test:1234/data --form "data=@test.pdf" --form "type=application/pdf" --form "label=putTheFileNameInHere" -H "Content-Type:multipart/mixed";echo
+bc.. curl -uedoweb-admin:admin -F"data=@/home/cpt/Documents/test.pdf;type=application/pdf" -XPUT api.localhost/resource/test:1234/data
 
 p. Upload example metadata
 
 bc.. curl -i -uadmin:admin -XPUT http://api.localhost/resource/test:1234/metadata -d'<test:1234> <http://iflastandards.info/ns/isbd/elements/P1004> "Title of the resource"^^<http://www.w3.org/2001/XMLSchema#string> .' -H "Content-Type:text/plain";echo
 
-p. Index the test object
+p. Index the test object for the public 
 
-bc.. curl -i -u admin:admin -XPOST http://api.localhost/utils/index/test:1234;echo
-
-h2. Integration Test
-
-Edit host and password
-
-bc.. cd /opt/regal/src/regal-tests 
-editor /opt/regal/src/regal-tests/src/test/resources/test.properties
-
-bc.. mvn -Dtest=IntegrationTests test
+bc.. curl -i -u edoweb-admin:admin -XPOST http://api.localhost/utils/publicIndex/test:1234?type=monograph;echo
 
 h1. Update from source
 
-h2. Update to newest release 0.4.0
+h2. Update to newest release 
 
-bc.. cd /opt/regal/src
+bc.. cd /opt/regal/regal-api
 git pull
 git checkout master
-cd /opt/regal/bin
-cp -r /opt/regal/src/regal-installer/ .
-./install.sh -u local
+cd /opt/regal/install
+git pull
+git checkout master
+./configure.sh
+./install-regal-api.sh
+./copy-config.sh
+./restart-all.sh
 
-h2. Update to newest snapshot
-
-bc.. cd /opt/regal/bin
-./install.sh -u test
-
-h2. Update from local branch
-
-bc.. cd /opt/regal/bin
-./install.sh -u local
 
 h1. Install OAI-PMH and regal-sync
 
