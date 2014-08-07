@@ -117,19 +117,19 @@ h2. Manual tests
 
 p. Create an object
 
-bc.. curl -i -uedoweb-admin:admin -XPUT api.localhost/resource/test:1234 -d'{"type":"monograph"}'
+bc.. curl -i -uedoweb-admin:admin -XPUT localhost:9000/resource/test:1234 -d'{"type":"monograph","accessScheme":"public"}' -H'content-type:application/json'
 
 p. Upload a test file
 
-bc.. curl -uedoweb-admin:admin -F"data=@/home/cpt/Documents/test.pdf;type=application/pdf" -XPUT api.localhost/resource/test:1234/data
+bc.. curl -uedoweb-admin:admin -F"data=@/home/cpt/Documents/test.pdf;type=application/pdf" -XPUT localhost:9000/resource/test:1234/data
 
 p. Upload example metadata
 
-bc.. curl -i -uadmin:admin -XPUT http://api.localhost/resource/test:1234/metadata -d'<test:1234> <http://iflastandards.info/ns/isbd/elements/P1004> "Title of the resource"^^<http://www.w3.org/2001/XMLSchema#string> .' -H "Content-Type:text/plain";echo
+bc.. curl -i -uedoweb-admin:admin -XPUT http://localhost:9000/resource/test:1234/metadata -d'<test:1234> <http://iflastandards.info/ns/isbd/elements/P1004> "Title of the resource"^^<http://www.w3.org/2001/XMLSchema#string> .' -H "Content-Type:text/plain";echo
 
 p. Index the test object for the public 
 
-bc.. curl -i -u edoweb-admin:admin -XPOST http://api.localhost/utils/publicIndex/test:1234?type=monograph;echo
+bc.. curl -i -u edoweb-admin:admin -XPOST http://localhost:9000/utils/publicIndex/test:1234?type=monograph;echo
 
 h1. Update from source
 
