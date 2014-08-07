@@ -67,7 +67,7 @@ bc..
 ./install-elasticsearch.sh 
 ./install-fedora.sh 
 ./install-play.sh
-./install-regal-api.sh
+
 
 h2. Restart and apply all changes
 
@@ -75,9 +75,11 @@ p. Copy all config files to the installed components
 
 bc.. ./copy-config.sh
 
+
 p. Restart all components
 
-bc.. ./restart-all.sh
+bc.. ./install-regal-api.sh
+./restart-all.sh
 
 
 h2. Configure apache
