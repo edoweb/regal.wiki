@@ -82,12 +82,11 @@ bc.. ./restart-all.sh
 
 h2. Configure apache
 
-*Skip this parargraph if you haven't edited the BACKEN variable in your variables.conf*
+*Skip this paragraph if you haven't edited the BACKEND variable in your variables.conf*
 
 *mod_rewrite* and *mod_proxy* and on newer apaches *proxy_http* must be installed
 
 bc.. a2enmod rewrite proxy proxy_http
-
 
 bc.. sudo ln -s /opt/regal/conf/site.conf /etc/apache2/sites-enabled/ 
 
@@ -102,9 +101,9 @@ p. *Restart*!
 
 bc.. sudo /etc/init.d/apache2 restart
 
-
 h2. *Ready ?!*
-Navigate to http://localhost:9000 or http://api.localhost
+
+p. Navigate to http://localhost:9000 or http://api.localhost
 
 h2. Integration Test
 
