@@ -45,7 +45,7 @@ IP=all
 VERSION=master
 
 
-p. *Set  BACKEND=$SERVER:$PLAYPORT to BACKEND=api.$SERVER if you want to configure a apisubdomaine on your machine. In that case do not leave out the apache configuration described later.
+p. *Set  BACKEND=$SERVER:$PLAYPORT to BACKEND=api.$SERVER if you want to configure a apisubdomaine on your machine. In that case do not leave out the apache configuration described later.*
 
 h2. Configure
 
