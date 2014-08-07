@@ -37,14 +37,15 @@ TOMCAT_CONF=$TOMCAT_HOME/conf
 TOMCAT_PORT=8080
 ELASTICSEARCH_CONF=/etc/elasticsearch
 ELASTICSEARCH_PORT=9200
-BACKEND=api.$SERVER
+PLAYPORT=9000
+BACKEND=$SERVER:$PLAYPORT
 FRONTEND=$SERVER
 URNBASE=http://$FRONTEND/resource/
 IP=all
-PLAYPORT=9000
-VERSION=0.5.0-SNAPSHOT
+VERSION=master
 
-p. *Set BACKEND=api.$SERVER to BACKEND=localhost:9000 if you don't want to configure a api subdomaine on your machine. Leave out apache configuration in this case and speak to the regal-api directly over localhost:9000*
+
+p. *Set  BACKEND=$SERVER:$PLAYPORT to BACKEND=api.$SERVER if you want to configure a apisubdomaine on your machine. In that case do not leave out the apache configuration described later.
 
 h2. Configure
 
@@ -81,6 +82,8 @@ bc.. ./restart-all.sh
 
 h2. Configure apache
 
+*Skip this parargraph if you haven't edited the BACKEN variable in your variables.conf*
+
 *mod_rewrite* and *mod_proxy* and on newer apaches *proxy_http* must be installed
 
 bc.. a2enmod rewrite proxy proxy_http
@@ -99,24 +102,9 @@ p. *Restart*!
 
 bc.. sudo /etc/init.d/apache2 restart
 
-p. *Enable Md5 Checksums*
 
-Change /opt/regal/fedora/server/config/fedora.fcfg
-
-bc..  <param name="autoChecksum" value="false">
-
-p. to
-
-bc..  <param name="autoChecksum" value="true">
-
-p. Restart Tomcat
-
-bc.. /opt/regal/fedora/tomcat/bin/shutdown.sh
-/opt/regal/fedora/tomcat/bin/startup.sh
-
-
-p. *Ready ?!*
-Navigate to http://api.localhost
+h2. *Ready ?!*
+Navigate to http://localhost:9000 or http://api.localhost
 
 h2. Integration Test
 
