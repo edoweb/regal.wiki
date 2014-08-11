@@ -4,14 +4,14 @@ p. Download
 
 bc.. wget http://ftp.drupal.org/files/projects/drupal-7.29.tar.gz
 tar xzf drupal-7.29.tar.gz
-mv drupal-7.29 /opt/regal
-ln -s /opt/regal/drupal-7.29 /opt/regal/drupal
+mv drupal-7.29 ~/opt/regal
+ln -s ~/opt/regal/drupal-7.29 ~/opt/regal/drupal
 
 p. Configure
 
-bc.. chmod a+w /opt/regal/drupal/sites/default
-cp /opt/regal/drupal/sites/default/default.settings.php  /opt/regal/drupal/sites/default/settings.php
-chmod a+w /opt/regal/drupal/sites/default/settings.php
+bc.. chmod a+w ~/opt/regal/drupal/sites/default
+cp ~/opt/regal/drupal/sites/default/default.settings.php  ~/opt/regal/drupal/sites/default/settings.php
+chmod a+w ~/opt/regal/drupal/sites/default/settings.php
 
 bc..  mysql -u root -p
 CREATE DATABASE drupal;
@@ -23,8 +23,8 @@ Browse to Drupal http://localhost and select *"Minimal Installation"*. Navigate 
 
 p. Secure
 
-bc.. chmod 755 /opt/regal/drupal/sites/default
-chmod 755 /opt/regal/drupal/sites/default/settings.php
+bc.. chmod 755 ~/opt/regal/drupal/sites/default
+chmod 755 ~/opt/regal/drupal/sites/default/settings.php
 
 h1. Install regal-drupal
 
@@ -34,7 +34,7 @@ h1. Remove/Reinstall Drupal
 
 p. To remove or reinstall drupal simpley delete the drupal directory and drop the database
 
-bc.. rm -rf /opt/regal/drupal;
+bc.. rm -rf ~/opt/regal/drupal;
 mysql -u root -p
 DROP DATABASE drupal;
 
@@ -65,11 +65,11 @@ p. 3. Set your site on maintenance mode http://www.ostraining.com/blog/drupal/ho
 4. Delete all the files & folders inside your original Drupal instance except for /sites folder and any custom files you added elsewhere.
 Copy all the folders and files except /sites from inside the extracted Drupal package [tar ball or zip package] into your original Drupal instance. If the update release includes changes to settings.php replace old settings.php in .../sites/default/ with the new one, and edit site-specific entries (eg database name, user, and password) If you modified files such as .htaccess or robots.txt re-apply those changes to the new files. 
 
-bc.. mv drupal-7.26 /opt/regal
-rm -rf /opt/regal/drupal-7.26/sites
-cp -r /opt/regal/drupal/sites /opt/regal/drupal-7.26/
-rm  /opt/regal/drupal
-ln -s /opt/regal/drupal-7.26/ /opt/regal/drupal
+bc.. mv drupal-7.26 ~/opt/regal
+rm -rf ~/opt/regal/drupal-7.26/sites
+cp -r ~/opt/regal/drupal/sites ~/opt/regal/drupal-7.26/
+rm  ~/opt/regal/drupal
+ln -s ~/opt/regal/drupal-7.26/ ~/opt/regal/drupal
 
 p. 5. Login to your site as administrator or as user no 1
 
@@ -92,7 +92,7 @@ drush version
 
 p. System Update
 
-bc.. cd /opt/regal/drupal
+bc.. cd ~/opt/regal/drupal
 drush rf
 drush up
 
