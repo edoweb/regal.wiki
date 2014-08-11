@@ -80,7 +80,7 @@ p. Restart all components
 
 bc.. ./install-regal-api.sh
 
-p. Known Bug: If the installation times out, simply try again please:
+p. Known Bug: If the installation fails to download typesafe_play2.3 dependency, simply try again please:
 
 bc.. ./install-regal-api.sh
 
@@ -97,7 +97,7 @@ h2. Configure apache
 
 bc.. a2enmod rewrite proxy proxy_http
 
-bc.. sudo ln -s /opt/regal/conf/site.conf /etc/apache2/sites-enabled/ 
+bc.. sudo ln -s ~/opt/regal/conf/site.conf /etc/apache2/sites-enabled/ 
 
 h3. Edit /etc/hosts (only needed if using localhost)
 
