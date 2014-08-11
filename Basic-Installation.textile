@@ -80,7 +80,7 @@ p. Restart all components
 
 bc.. ./install-regal-api.sh
 
-p. Known Bug: If the installation times out at first, simply try again please:
+p. Known Bug: If the installation times out, simply try again please:
 
 bc.. ./install-regal-api.sh
 
