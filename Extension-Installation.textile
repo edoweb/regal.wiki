@@ -4,7 +4,16 @@ The regal-sync module provides a framework to mirror content repositories to an 
 
 h2. Syncer Extensions
 
-bc.. cd /opt/regal/regal-install
-./install-module.sh /opt/regal/regal-import/edoweb-sync/src/main/resources/edoweb.conf
+bc.. ./install-module.sh ~/opt/regal/regal-import/edoweb-sync/src/main/resources/edoweb.conf
+cd ~/opt/regal/sync/
+cp edowebVariables.conf.tmpl edowebVariables.conf
+cp edowebSync.sh.tmpl edowebSync.sh
+chmod u+x edowebSync.sh
+./edowebSync.sh
+
+p. Follow log
+
+bc.. tail -f ~/opt/regal/sync/edoweblog"CURRENT_DATE".log
+
 
 p. "Top":https://github.com/edoweb/regal/wiki/home
