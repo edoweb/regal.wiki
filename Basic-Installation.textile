@@ -79,9 +79,14 @@ bc.. ./copy-config.sh
 p. Restart all components
 
 bc.. ./install-regal-api.sh
-./install-regal-api.sh
-./copy-config.sh
-./restart-all.sh
+
+p. Known Bug: If the installation times out at first, simply try again please:
+
+bc.. ./install-regal-api.sh
+
+p. Finally
+
+bc.. ./restart-all.sh
 
 
 h2. Configure apache
