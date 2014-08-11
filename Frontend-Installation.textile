@@ -1,3 +1,5 @@
+"See complete install protocol for ubuntu server 12.04":https://github.com/edoweb/regal/wiki/Ubuntu-Server-12.04-Preparations
+
 h1. Install Drupal
 
 p. Download
