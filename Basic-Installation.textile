@@ -93,7 +93,7 @@ h2. Configure apache
 
 *Skip this paragraph if you haven't edited the BACKEND variable in your variables.conf*
 
-*The provided config file supports only apache < 2.2. See here on "how to configure apache 2.4 ":http://httpd.apache.org/docs/current/upgrading.html
+*The provided config file supports only apache < 2.2. See here on "how to configure apache 2.4 ":http://httpd.apache.org/docs/current/upgrading.html*
 
 *mod_rewrite* and *mod_proxy* and on newer apaches *proxy_http* must be installed
 
