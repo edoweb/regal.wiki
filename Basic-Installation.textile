@@ -163,6 +163,7 @@ chmod u+x edowebSync.sh
 ./edowebSync.sh
 
 p. Follow log
+
 bc.. tail -f ~/opt/regal/sync/edoweblog"CURRENT_DATE".log
 
 
