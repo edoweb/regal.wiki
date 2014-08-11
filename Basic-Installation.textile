@@ -79,6 +79,7 @@ bc.. ./copy-config.sh
 p. Restart all components
 
 bc.. ./install-regal-api.sh
+./copy-config.sh
 ./restart-all.sh
 
 
