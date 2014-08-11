@@ -118,11 +118,13 @@ p. Navigate to http://localhost:9000 or http://api.localhost
 
 h2. Integration Test
 
-bc.. cd /opt/regal/regal-install
+bc.. cd ~/opt/regal/regal-install
 
 bc.. ./run-integration-tests.sh
 
 h2. Manual tests
+
+bc.. cd ~/opt/regal/regal-install
 
 p. Create an object
 
