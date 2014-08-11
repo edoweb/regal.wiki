@@ -45,7 +45,24 @@ p. To recreate the database.
 bc.. CREATE DATABASE drupal;
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, LOCK TABLES, CREATE TEMPORARY TABLES ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY 'admin';
 
-h1. Update Drupal
+h1. Drush
+
+p. Installation
+
+bc.. 
+sudo su
+apt-get install php-pear
+pear channel-discover pear.drush.org
+pear install drush/drush
+drush version
+
+p. System Update
+
+bc.. cd ~/opt/regal/drupal
+drush rf
+drush up
+
+h1. Update Drupal manually
 
 See: https://drupal.org/node/1494290
 
@@ -80,23 +97,6 @@ p. 5. Login to your site as administrator or as user no 1
 7. Follow the process to update your Drupal instance
 
 8. Disable maintenance mode
-
-h1. Drush
-
-p. Installation
-
-bc.. 
-sudo su
-apt-get install php-pear
-pear channel-discover pear.drush.org
-pear install drush/drush
-drush version
-
-p. System Update
-
-bc.. cd ~/opt/regal/drupal
-drush rf
-drush up
 
 
 
