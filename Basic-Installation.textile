@@ -148,6 +148,18 @@ git checkout master
 ./copy-config.sh
 ./restart-all.sh
 
+h1. Install Import module
+
+bc.. ./install-module.sh /opt/regal/regal-import/edoweb-sync/src/main/resources/edoweb.conf
+cd /opt/regal/sync/
+cp edowebVariables.conf.tmpl edowebVariables.conf
+cp edowebSync.sh.tmpl edowebSync.sh
+chmod u+x edowebSync.sh
+./edowebSync.sh
+
+p. Follow log
+bc.. tail -f /opt/regal/sync/edoweblog"CURRENT_DATE".log
+
 
 h1. Install OAI-PMH and regal-sync
 
