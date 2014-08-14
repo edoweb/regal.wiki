@@ -124,8 +124,6 @@ bc.. ./run-integration-tests.sh
 
 h2. Manual tests
 
-bc.. cd ~/opt/regal/regal-install
-
 p. Create an object
 
 bc.. curl -i -uedoweb-admin:admin -XPUT localhost:9000/resource/test:1234 -d'{"type":"monograph","accessScheme":"public"}' -H'content-type:application/json'
