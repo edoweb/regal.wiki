@@ -21,7 +21,7 @@ sudo chown -R user ~/opt/regal
 cd ~/opt/regal
 git clone http://github.com/edoweb/regal-install.git 
 cd ~/opt/regal/regal-install
-mv variables.conf.tmpl variables.conf
+cp variables.conf.tmpl variables.conf
 
 h2. Edit 
 
