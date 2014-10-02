@@ -1,7 +1,7 @@
 bc.. 
 ...Download jdk ...
 tar -xzf jdk-8u5-linux-x64.tar.gz
-mv jdk1.7.0_40/ /opt/
+mv jdk-8u5/ /opt/
 cd /opt/
 ls
 ln -s jdk-8u5/ jdk
