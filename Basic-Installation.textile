@@ -16,18 +16,18 @@ h2. Download
 
 Prepare install dir and download source.
 
-bc.. mkdir -p ~/opt/regal
-sudo chown -R user ~/opt/regal
-cd ~/opt/regal
+bc.. mkdir -p ~/local/opt/regal
+sudo chown -R user ~/local/opt/regal
+cd ~/local/opt/regal
 git clone http://github.com/edoweb/regal-install.git 
-cd ~/opt/regal/regal-install
+cd ~/local/opt/regal/regal-install
 cp variables.conf.tmpl variables.conf
 
 h2. Edit 
 
 p. Edit variables.conf as you need e.g. 
 
-bc.. ARCHIVE_HOME=~/opt/regal
+bc.. ARCHIVE_HOME=~/local/opt/regal
 SERVER=localhost
 ARCHIVE_USER=admin
 ARCHIVE_PASSWORD=admin
@@ -99,7 +99,7 @@ h2. Configure apache
 
 bc.. a2enmod rewrite proxy proxy_http
 
-bc.. sudo ln -s ~/opt/regal/conf/site.conf /etc/apache2/sites-enabled/ 
+bc.. sudo ln -s ~/local/opt/regal/conf/site.conf /etc/apache2/sites-enabled/ 
 
 h3. Edit /etc/hosts (only needed if using localhost)
 
@@ -118,7 +118,7 @@ p. Navigate to http://localhost:9000 or http://api.localhost
 
 h2. Integration Test
 
-bc.. cd ~/opt/regal/regal-install
+bc.. cd ~/local/opt/regal/regal-install
 
 bc.. ./run-integration-tests.sh
 
@@ -144,10 +144,10 @@ h1. Update from source
 
 h2. Update to newest release 
 
-bc.. cd /opt/regal/regal-api
+bc.. cd /local/opt/regal/regal-api
 git pull
 git checkout master
-cd /opt/regal/install
+cd /local/opt/regal/install
 git pull
 git checkout master
 ./configure.sh
