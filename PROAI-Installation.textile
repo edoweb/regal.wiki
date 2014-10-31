@@ -33,7 +33,7 @@ ant release
 cp dist/proai-1.1.3-1.jar ../oaiprovider/lib/
 cd ~/local/opt/regal/proai/oaiprovider
 ant release
-cp dist/oaiprovider.war /opt/regal/fedora/tomcat/webapps/oai-pmh.war
+cp dist/oaiprovider.war ~/local/opt/regal/fedora/tomcat/webapps/oai-pmh.war
 
 
 h1. Running PROAI
