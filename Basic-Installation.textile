@@ -144,10 +144,10 @@ h1. Update from source
 
 h2. Update to newest release 
 
-bc.. cd /local/opt/regal/regal-api
+bc.. cd ~/local/opt/regal/regal-api
 git pull
 git checkout master
-cd /local/opt/regal/install
+cd ~/local/opt/regal/regal-install
 git pull
 git checkout master
 ./configure.sh
