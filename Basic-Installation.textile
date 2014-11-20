@@ -73,11 +73,6 @@ bc..
 
 h2. Restart and apply all changes
 
-p. Copy all config files to the installed components
-
-bc.. ./copy-config.sh
-
-
 p. Restart all components
 
 bc.. ./install-regal-api.sh
@@ -85,6 +80,10 @@ bc.. ./install-regal-api.sh
 p. Known Bug: If the installation fails to download typesafe_play2.3 dependency, simply try again please:
 
 bc.. ./install-regal-api.sh
+
+p. Copy all config files to the installed components
+
+bc.. ./copy-config.sh
 
 p. Finally
 
