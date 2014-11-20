@@ -29,8 +29,8 @@ p. Edit variables.conf as you need e.g.
 
 bc.. ARCHIVE_HOME=~/local/opt/regal
 SERVER=localhost
-ARCHIVE_USER=admin
-ARCHIVE_PASSWORD=admin
+FEDORA_USER=admin
+PASSWORD=admin
 EMAIL=admin@localhost
 TOMCAT_HOME=$ARCHIVE_HOME/fedora/tomcat
 TOMCAT_CONF=$TOMCAT_HOME/conf
