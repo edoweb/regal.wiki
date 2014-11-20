@@ -58,7 +58,7 @@ h2. Install
 
 p. This will install all components. 
 
-Elasticsearch 1.1.o is needed the install-elasticsearch script eventually performs a downgrade!
+Elasticsearch 1.1.0 is needed the install-elasticsearch script eventually performs a downgrade!
 
 bc.. ./install-elasticsearch.sh #WARNING this will force a downgrade to elasticsearch-1.1.0
 
