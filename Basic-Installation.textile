@@ -70,16 +70,15 @@ bc..
 ./install-fedora.sh 
 ./install-play.sh
 
-
-h2. Restart and apply all changes
-
-p. Restart all components
+p. Install regal
 
 bc.. ./install-regal-api.sh
 
 p. Known Bug: If the installation fails to download typesafe_play2.3 dependency, simply try again please:
 
 bc.. ./install-regal-api.sh
+
+h2. Restart and apply all changes
 
 p. Copy all config files to the installed components
 
