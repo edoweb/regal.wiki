@@ -33,6 +33,7 @@ h1. Install regal-drupal
 p. Follow "these":https://github.com/edoweb/regal-drupal/blob/master/README.md instructions: "README.md":https://github.com/edoweb/regal-drupal/blob/master/README.md
 
 h1. Connect to regal-api
+
 Configuration against a regal-api takes place at
 
 http://localhost/edoweb/config/storage
