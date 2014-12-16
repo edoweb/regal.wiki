@@ -42,17 +42,19 @@ BACKEND=$SERVER:$PLAYPORT
 FRONTEND=$SERVER
 URNBASE=http://$FRONTEND/resource/
 IP=all
-VERSION=master
-
-
-p. *Set  BACKEND=$SERVER:$PLAYPORT to BACKEND=api.$SERVER if you want to configure a apisubdomaine on your machine. In that case do not leave out the apache configuration described later.*
+VERSION=0.6.0
+REGAL_USER=`whoami`
+REGAL_GROUP=`whoami`
+SSL_PUBLIC_CERT_BACKEND=$ARCHIVE_HOME/conf/regal-api-ssl.crt 
+SSL_PRIVATE_KEY_BACKEND=$ARCHIVE_HOME/conf/regal-api-ssl.key
+SSL_PUBLIC_CERT_FRONTEND=$ARCHIVE_HOME/conf/regal-drupal-ssl.crt 
+SSL_PRIVATE_KEY_FRONTEND=$ARCHIVE_HOME/conf/regal-drupal-ssl.key
 
 h2. Configure
 
 p. This will prepare config files of your settings for all components
 
 bc.. ./configure.sh
-
 
 h2. Install
 
@@ -84,30 +86,6 @@ bc.. ./copy-config.sh
 p. Finally
 
 bc.. ./restart-all.sh
-
-
-h2. Configure apache
-
-*Skip this paragraph if you haven't edited the BACKEND variable in your variables.conf*
-
-*The provided config file supports only apache < 2.2. See here on "how to configure apache 2.4":http://httpd.apache.org/docs/current/upgrading.html*
-
-*mod_rewrite* and *mod_proxy* and on newer apaches *proxy_http* must be installed
-
-bc.. a2enmod rewrite proxy proxy_http
-
-bc.. sudo ln -s ~/local/opt/regal/conf/site.conf /etc/apache2/sites-enabled/ 
-
-h3. Edit /etc/hosts (only needed if using localhost)
-
-Make sure that the following line exists in /etc/hosts
-
-bc.. 127.0.1.1	 localhost api.localhost
-
-
-p. *Restart*!
-
-bc.. sudo /etc/init.d/apache2 restart
 
 h2. *Ready ?!*
 
@@ -143,6 +121,7 @@ git checkout master
 cd ~/local/opt/regal/regal-install
 git pull
 git checkout master
+# eventually copy the variables.conf.tmpl and edit like described earlier
 ./configure.sh
 ./install-regal-api.sh
 ./copy-config.sh
