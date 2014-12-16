@@ -25,6 +25,8 @@ h2. Edit
 
 p. Edit variables.conf as you need e.g. If you stick to the defaults you can leave it as is.
 
+If you intend to install the regal-drupal frontend as well, it is recommended to proceed "here":https://github.com/edoweb/regal/wiki/Apache-Configuration.
+
 bc.. ARCHIVE_HOME=~/local/opt/regal
 SERVER=localhost
 FEDORA_USER=admin
