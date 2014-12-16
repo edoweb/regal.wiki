@@ -60,13 +60,11 @@ h2. Install
 
 p. This will install all components. 
 
-Elasticsearch 1.1.0 is needed the install-elasticsearch script *forces* a downgrade!
-
+Elasticsearch 1.1.0 is needed. The install-elasticsearch script *forces* a downgrade!
+*Be careful*
 bc.. ./install-elasticsearch.sh #WARNING this will force a downgrade to elasticsearch-1.1.0
 
-bc.. 
-
-./install-fedora.sh 
+bc.. ./install-fedora.sh 
 ./install-play.sh
 
 p. Install regal
@@ -89,7 +87,7 @@ bc.. ./restart-all.sh
 
 h2. *Ready ?!*
 
-p. Navigate to http://localhost:9000 or http://api.localhost
+p. Navigate to http://localhost:9000 
 
 h2. Integration Test
 
