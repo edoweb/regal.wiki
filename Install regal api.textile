@@ -1,5 +1,3 @@
-h1. Ubuntu server installation
-
 h2. Required
 
 "See complete install protocol for ubuntu server 12.04":https://github.com/edoweb/regal/wiki/Ubuntu-Server-12.04-Preparations
