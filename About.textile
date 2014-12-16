@@ -1,4 +1,4 @@
-Regal is a content repository for library data. Regal consists of two main components: regal-api and regal-drupal. The regal-api provides a unified webfriendly endpoint to all Regal functions. regal-drupal consists of  a couple of drupal modules and a javascript driven surface on top. regal-import provides a framework for mirroring digital content to Regal using the oai-pmh protocol.
+Regal is a content repository for library data. Regal consists of two main components: "regal-api":https://github.com/edoweb/regal-api and "regal-drupal":https://github.com/edoweb/regal/regal-drupal. The regal-api provides a unified webfriendly endpoint to all Regal functions. regal-drupal consists of  a couple of drupal modules and a javascript driven surface on top. "regal-import":https://github.com/edoweb/regal-import provides a framework for mirroring digital content to Regal using the oai-pmh protocol.
 
 Read more: "Architecture":https://github.com/edoweb/regal/wiki/architecture , "API":https://github.com/edoweb/regal/wiki/api 
 
