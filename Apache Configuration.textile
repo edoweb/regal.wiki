@@ -16,7 +16,7 @@ or
 bc.. sudo ln -s ~/opt/local/regal/conf/site.conf /etc/apache2/sites-enabled
 sudo service apache2 restart
 
-If you use the ssl configuration you should define a NameVirtualHost *:443 in your ports.conf
+p. If you use the ssl configuration you should define a "NameVirtualHost *:443" in your ports.conf (ubuntu)
 
 bc.. <IfModule mod_ssl.c>
     NameVirtualHost *:443 
