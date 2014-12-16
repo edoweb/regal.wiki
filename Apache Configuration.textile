@@ -10,3 +10,16 @@ On a ubuntu system you can link the config to your /etc/apache2/sites-enabled di
 
 bc.. sudo ln -s ~/opt/local/regal/conf/site.ssl.conf /etc/apache2/sites-enabled
 sudo service apache2 restart
+
+or
+
+bc.. sudo ln -s ~/opt/local/regal/conf/site.conf /etc/apache2/sites-enabled
+sudo service apache2 restart
+
+If you use the ssl configuration you should define a NameVirtualHost *:443 in your ports.conf
+
+bc.. <IfModule mod_ssl.c>
+    NameVirtualHost *:443 
+    Listen 443
+</IfModule>
+
