@@ -9,7 +9,7 @@ Regal - repository for electronic documents and bibliographic data
 "Build":https://github.com/edoweb/regal/wiki/build
 
 *Installation*
-* "Backend Installation":https://github.com/edoweb/regal/wiki/Basic-Installation
+* "Backend Installation":https://github.com/edoweb/regal/wiki/Install-regal-api
 * "Frontend Installation":https://github.com/edoweb/regal/wiki/Frontend-Installation
 * "OAI-PMH Installation":https://github.com/edoweb/regal/wiki/PROAI-Installation
 * "Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
