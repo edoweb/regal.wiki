@@ -2,7 +2,7 @@ The following section describes an example installation that puts regal-api on a
 
 h1. regal-api
 
-Follow the steps described in "Install Regal-Api":https://github.com/edoweb/regal/wiki/Install-regal-api". Please set the BACKEND variable in your variable.conf to 'api.$SERVER' 
+Follow the steps described in "Install Regal-Api":https://github.com/edoweb/regal/wiki/Install-regal-api. Please set the BACKEND variable in your variable.conf to 'api.$SERVER' 
 
 The configure.sh will generate two apache configs for you. The ~/opt/local/conf/site.conf defines two http hosts - one for drupal (localhost) and one for regal-api (api.localhost). The ~/opt/local/conf/site.ssl.conf defines two https hosts using self-signed ssl certificates. 
 
