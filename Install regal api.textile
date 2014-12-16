@@ -23,7 +23,7 @@ cp variables.conf.tmpl variables.conf
 
 h2. Edit 
 
-p. Edit variables.conf as you need e.g. 
+p. Edit variables.conf as you need e.g. If you stick to the defaults you can leave it as is.
 
 bc.. ARCHIVE_HOME=~/local/opt/regal
 SERVER=localhost
