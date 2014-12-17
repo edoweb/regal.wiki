@@ -2,19 +2,25 @@ The following section describes an example installation that puts regal-api on a
 
 h1. regal-api
 
-Follow the steps described in "Install Regal-Api":https://github.com/edoweb/regal/wiki/Install-regal-api. but with the BACKEND variable set to 'api.$SERVER' (variable.conf).
+Follow the steps described in "Install Regal-Api":https://github.com/edoweb/regal/wiki/Install-regal-api with 
+a "modified":https://github.com/edoweb/regal/wiki/Install-regal-api#edit BACKEND variable.
 
-The configure.sh will generate two apache configs for you. The ~/opt/local/conf/site.conf defines two http hosts - one for drupal (localhost) and one for regal-api (api.localhost). The ~/opt/local/conf/site.ssl.conf defines two https hosts using self-signed ssl certificates. 
+bc.. BACKEND=api.$SERVER
+
+p. Proceed with the standard installation and come back when successfully finished.  
+
+During the standard installation two apache configs were generated for you. The ~/opt/local/conf/site.conf defines two http hosts - one for drupal (localhost) and one for regal-api (api.localhost). The ~/opt/local/conf/site.ssl.conf defines two https hosts using self-signed ssl certificates. 
 
 On a ubuntu system you can link the config to your /etc/apache2/sites-enabled directory and restart apache.
+
+bc.. sudo ln -s ~/opt/local/regal/conf/site.conf /etc/apache2/sites-enabled
+sudo service apache2 restart
+
+p. or with ssl
 
 bc.. sudo ln -s ~/opt/local/regal/conf/site.ssl.conf /etc/apache2/sites-enabled
 sudo service apache2 restart
 
-or
-
-bc.. sudo ln -s ~/opt/local/regal/conf/site.conf /etc/apache2/sites-enabled
-sudo service apache2 restart
 
 p. If you use the ssl configuration you should define a "NameVirtualHost *:443" in your ports.conf (ubuntu)
 
