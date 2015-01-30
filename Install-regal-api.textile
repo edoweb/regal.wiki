@@ -62,6 +62,7 @@ p. This will install all components.
 
 Elasticsearch 1.1.0 is needed. The install-elasticsearch script *forces* a downgrade!
 *Be careful*
+
 bc.. ./install-elasticsearch.sh #WARNING this will force a downgrade to elasticsearch-1.1.0
 
 bc.. ./install-fedora.sh 
