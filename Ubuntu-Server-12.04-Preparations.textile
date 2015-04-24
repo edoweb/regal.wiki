@@ -1,5 +1,9 @@
 bc.. 
-...Download jdk ...
+#Create User
+sudo adduser --home /opt/edoweb edoweb
+sudo adduser edoweb sudo
+sudo su -l edoweb
+#...Download jdk ...
 tar -xzf jdk-8u5-linux-x64.tar.gz
 mv jdk1.8.0_05 /opt/
 cd /opt/
