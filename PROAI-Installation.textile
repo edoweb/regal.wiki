@@ -25,6 +25,9 @@ h3. Configure
 
 bc.. editor ~/local/opt/regal/conf/proai.properties
 cp ~/local/opt/regal/conf/proai.properties ~/local/opt/regal/proai/oaiprovider/src/config
+editor ~/local/opt/regal/conf/Identify.xml
+# copy Identify to your html root e.g. /drupal
+cp ~/local/opt/regal/conf/Identify.xml ~/local/opt/regal/drupal
 
 h3. Build oai-pmh.war
 
