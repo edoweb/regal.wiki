@@ -31,6 +31,8 @@ sudo /etc/init.d/apache2 restart
 sudo apt-get install curl
 sudo apt-get install mysql-server
 sudo apt-get install libapache2-mod-php5 php5-gd php5-common php5-mysql php5-librdf php5-curl
+#on Ubuntu 14.04
+sudo php5enmod redland
 sudo apt-get install git
 sudo mkdir /opt/regal
 chown -R edoweb:edoweb /opt/regal
