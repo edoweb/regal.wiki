@@ -30,6 +30,7 @@ editor ~/local/opt/regal/conf/Identify.xml
 cp ~/local/opt/regal/conf/Identify.xml ~/local/opt/regal/drupal
 
 h3. Prepare Regal 
+
 bc.. curl -XPOST -uedoweb-admin localhost:9000/utils/initContentModels?namespace=""
 p. This enables the right disseminators in fedora
 
