@@ -29,6 +29,10 @@ editor ~/local/opt/regal/conf/Identify.xml
 # copy Identify to your html root e.g. /drupal
 cp ~/local/opt/regal/conf/Identify.xml ~/local/opt/regal/drupal
 
+h3. Prepare Regal 
+bc.. curl -XPOST -uedoweb-admin localhost:9000/utils/initContentModels?namespace=""
+p. This enables the right disseminators in fedora
+
 h3. Build oai-pmh.war
 
 bc.. cd ~/local/opt/regal/proai/proai
