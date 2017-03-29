@@ -41,6 +41,8 @@ sudo dpkg -i elasticsearch-1.1.0.deb
 sudo update-rc.d elasticsearch defaults 95 10
 cd /usr/share/elasticsearch/
 sudo bin/plugin -install mobz/elasticsearch-head
+sudo bin/plugin install elasticsearch/elasticsearch-analysis-icu/2.1.0
+sudo bin/plugin -install com.yakaz.elasticsearch.plugins/elasticsearch-analysis-combo/1.5.1
 # Make sure that elasticsearch client and server use the same jdk version
 # by setting JAVA_HOME=/opt/jdk in /etc/default/elasticsearch
 
