@@ -9,6 +9,7 @@ mv jdk1.8.0_05 /opt/
 cd /opt/
 ls
 ln -s jdk1.8.0_05 jdk
+ln -s jdk java
 sudo update-alternatives --install "/usr/bin/java" "java" "/opt/jdk/bin/java" 1
 sudo update-alternatives --install "/usr/bin/javac" "javac" "/opt/jdk/bin/javac" 1
 sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/opt/jdk/bin/javaws" 1
