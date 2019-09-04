@@ -15,7 +15,7 @@ bc.. chmod a+w ~/local/opt/regal/drupal/sites/default
 cp ~/local/opt/regal/drupal/sites/default/default.settings.php  ~/local/opt/regal/drupal/sites/default/settings.php
 chmod a+w ~/local/opt/regal/drupal/sites/default/settings.php
 
-The default limit for the fileupload is just 2MB, which is way to low. We need to adjust it in /etc/php5/apache2/php.ini
+p. The default limit for the fileupload is just 2MB, which is way to low. We need to adjust it in /etc/php5/apache2/php.ini
 
 bc.. ; Maximum allowed size for uploaded files.
 ; http://php.net/upload-max-filesize
