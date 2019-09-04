@@ -17,7 +17,9 @@ chmod a+w ~/local/opt/regal/drupal/sites/default/settings.php
 
 The default limit for the fileupload is just 2MB, which is way to low. We need to adjust it in /etc/php5/apache2/php.ini
 
-bc.. upload_max_filesize = 2048M
+bc.. ; Maximum allowed size for uploaded files.
+; http://php.net/upload-max-filesize
+upload_max_filesize = 2048M
 
 bc..  mysql -u root -p
 CREATE DATABASE drupal;
