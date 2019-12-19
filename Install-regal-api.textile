@@ -20,6 +20,7 @@ cd ~/local/opt/regal
 git clone http://github.com/edoweb/regal-install.git 
 cd ~/local/opt/regal/regal-install
 cp variables.conf.tmpl variables.conf
+mkdir ~/local/opt/regal/regal-tmp
 
 h2. Edit 
 
