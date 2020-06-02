@@ -48,7 +48,7 @@ h1. Running PROAI
 
 h2. Stop OAI-Service
 
-bc.. localhost:8080/manager/html/stop?path=/oai-pmh 
+bc.. localhost:8080/manager/html/stop?path=/dnb-urn 
 
 h2. Clean up
 
@@ -60,6 +60,6 @@ bc.. rm -rf ~/local/opt/regal/oaidnb/proaicache/*
 
 h2. Start OAI-Service 
 
-bc.. localhost:8080/manager/html/start?path=/oai-pmh 
+bc.. localhost:8080/manager/html/start?path=/dnb-urn 
 
 p. "Top":https://github.com/edoweb/regal/wiki/home
