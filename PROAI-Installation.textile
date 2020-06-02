@@ -12,19 +12,19 @@ GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP ON oaidnb.* TO 'oaidnb'@'localhost
 
 h3. Download Proai
 
-bc.. cd ~/local/opt/regal/proai
-git clone https://github.com/jschnasse/proai.git
-git clone https://github.com/jschnasse/oaiprovider.git
-cd ~/local/opt/regal/proai/proai
+bc.. cd ~/local/opt/regal/
+git clone https://github.com/jschnasse/proai.git oaidnb
+git clone https://github.com/jschnasse/oaiprovider.git oaiprovider
+cd ~/local/opt/regal/oaidnb/proai
 git checkout dates
-cd ~/local/opt/regal/proai/oaiprovider
+cd ~/local/opt/regal/oaidnb/oaiprovider
 git checkout dates
 
 
 h3. Configure
 
 bc.. editor ~/local/opt/regal/conf/proai.properties
-cp ~/local/opt/regal/conf/proai.properties ~/local/opt/regal/proai/oaiprovider/src/config
+cp ~/local/opt/regal/conf/proai.properties ~/local/opt/regal/oaidnb/oaiprovider/src/config
 editor ~/local/opt/regal/conf/Identify.xml
 # copy Identify to your html root e.g. /drupal
 cp ~/local/opt/regal/conf/Identify.xml ~/local/opt/regal/drupal
@@ -36,12 +36,12 @@ p. This enables the right disseminators in fedora
 
 h3. Build oai-pmh.war
 
-bc.. cd ~/local/opt/regal/proai/proai
+bc.. cd ~/local/opt/regal/oaidnb/proai
 ant release
 cp dist/proai-1.1.3-1.jar ../oaiprovider/lib/
-cd ~/local/opt/regal/proai/oaiprovider
+cd ~/local/opt/regal/oaidnb/oaiprovider
 ant release
-cp dist/oaiprovider.war ~/local/opt/regal/fedora/tomcat/webapps/oai-pmh.war
+cp dist/oaiprovider.war ~/local/opt/regal/fedora/tomcat/webapps/dnb-urn.war
 
 
 h1. Running PROAI
@@ -53,10 +53,10 @@ bc.. localhost:8080/manager/html/stop?path=/oai-pmh
 h2. Clean up
 
 bc.. mysql -u root -p
-DROP DATABASE proai;
-CREATE DATABASE proai
+DROP DATABASE oaidnb;
+CREATE DATABASE oaidnb
 
-bc.. rm -rf ~/local/opt/regal/proai/cache/*
+bc.. rm -rf ~/local/opt/regal/oaidnb/proaicache/*
 
 h2. Start OAI-Service 
 
