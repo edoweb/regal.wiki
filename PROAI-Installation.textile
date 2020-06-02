@@ -5,10 +5,10 @@ h1. Install OAI-PMH
 h3. Create Database
 
 bc.. mysql -u root -p
-CREATE DATABASE proai;
-CREATE USER 'proai'@'localhost' IDENTIFIED BY 'proaipwd';
-SET PASSWORD FOR 'proai'@'localhost' = PASSWORD('proaipwd');
-GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP ON proai.* TO 'proai'@'localhost';
+CREATE DATABASE oaidnb;
+CREATE USER 'oaidnb'@'localhost' IDENTIFIED BY 'oaidnbpwd';
+SET PASSWORD FOR 'oaidnb'@'localhost' = PASSWORD('oaidnbpwd');
+GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP ON oaidnb.* TO 'oaidnb'@'localhost';
 
 h3. Download Proai
 
