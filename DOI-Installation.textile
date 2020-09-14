@@ -1,0 +1,23 @@
+{toc}
+
+h1. DOI Registration
+
+h3. Configure DOI registration
+
+bc.. cd ~/local/opt/regal/regal-server/conf
+
+Edit DOI section in application.conf. Add User, Password and your DOI prefix :
+
+bc .. #-------------DOI------------------------
+regal-api.dataciteUser="admin"
+regal-api.datacitePassword="admin"
+regal-api.doiPrefix="10.5072/hbz:regal-"
+
+
+h3. Create a DOI for an object
+Go to the tab "Extras" (/admin) in the UI view of that object (/resource/<namespace>:<ID>).
+Click on the button "Add DOI" to create a DOI. This DOI will be registered at datacite.org
+
+
+
+p. "Top":https://github.com/edoweb/regal/wiki/home
