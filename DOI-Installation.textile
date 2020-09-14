@@ -8,7 +8,7 @@ bc.. cd ~/local/opt/regal/regal-server/conf
 
 Edit DOI section in application.conf. Add User, Password and your DOI prefix :
 
-bc .. #-------------DOI------------------------
+#-------------DOI------------------------
 regal-api.dataciteUser="admin"
 regal-api.datacitePassword="admin"
 regal-api.doiPrefix="10.5072/hbz:regal-"
