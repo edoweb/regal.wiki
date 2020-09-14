@@ -15,6 +15,7 @@ regal-api.doiPrefix="10.5072/hbz:regal-"
 
 
 h3. Create a DOI for an object
+
 Go to the tab "Extras" (/admin) in the UI view of that object (/resource/<namespace>:<ID>).
 Click on the button "Add DOI" to create a DOI. This DOI will be registered at datacite.org
 
