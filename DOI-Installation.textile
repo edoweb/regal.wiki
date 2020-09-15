@@ -19,6 +19,7 @@ h3. Create a DOI for an object
 Go to the tab "Extras" (/admin) in the UI view of that object (/resource/<namespace>:<ID>).
 Click on the button "Add DOI" to create a DOI. This DOI will be registered at datacite.org
 !doi_regal.png!
+*Illustration* Create a DOI for an object.
 
 
 p. "Top":https://github.com/edoweb/regal/wiki/home
