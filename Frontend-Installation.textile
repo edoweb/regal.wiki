@@ -4,7 +4,7 @@ h1. Install Drupal
 
 p. Download
 
-bc.. wget http://ftp.drupal.org/files/projects/drupal-7.36.tar.gz
+bc.. wget http://ftp-origin.drupal.org/files/projects/drupal-7.36.tar.gz
 tar xzf drupal-7.36.tar.gz
 mv drupal-7.36 ~/local/opt/regal
 ln -s ~/local/opt/regal/drupal-7.36 ~/local/opt/regal/drupal
