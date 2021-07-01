@@ -25,11 +25,10 @@ java -version
 mvn -version
 sudo apt-get install apache2
 sudo service apache2 restart
-sudo a2enmod proxy_mod
 sudo a2enmod proxy
 sudo a2enmod rewrite
 sudo a2enmod proxy_http
-sudo /etc/init.d/apache2 restart
+sudo systemctl apache2 restart
 sudo apt-get install curl
 sudo apt-get install mysql-server
 sudo apt-get install libapache2-mod-php5 php5-gd php5-common php5-mysql php5-librdf php5-curl php5-intl
