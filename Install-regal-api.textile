@@ -17,8 +17,8 @@ Prepare install dir and download source.
 bc.. mkdir -p ~/local/opt/regal
 sudo chown -R user ~/local/opt/regal
 cd ~/local/opt/regal
-git clone http://github.com/edoweb/regal-install.git 
-cd ~/local/opt/regal/regal-install
+git clone https://github.com/hbz/to.science.install.git 
+cd ~/local/opt/regal/to.science.install
 cp variables.conf.tmpl variables.conf
 mkdir ~/local/opt/regal/regal-tmp
 
