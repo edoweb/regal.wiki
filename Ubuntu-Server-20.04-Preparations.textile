@@ -65,8 +65,6 @@ service apache2 restart
 # Erstellen einer Datei phpinfo, um das Vorhandensein von redland.so zu prüfen (nur, falls Drupal schon installiert ist)
 nano /opt/regal/drupal/info.php # folgender inhalt: <?php phpinfo(); ?>
 
-#on Ubuntu 14.04
-sudo php5enmod redland
 sudo apt-get install git
 sudo mkdir /opt/regal
 sudo chown -R edoweb:edoweb /opt/regal
