@@ -5,6 +5,7 @@ sudo adduser edoweb sudo
 sudo su -l edoweb
 #...Download jdk ...
 # z.B. von ellinet-dev: scp edoweb@ellinet-dev.hbz-nrw.de:~/jdk-8u151-linux-x64.tar.gz .
+# hier stattdessen neueste Version von Java 8 nehmen, z.B. jdk1.8.0_251
 tar -xzf jdk-8u5-linux-x64.tar.gz
 sudo mv jdk1.8.0_05 /opt/
 cd /opt/
