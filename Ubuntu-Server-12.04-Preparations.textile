@@ -31,6 +31,40 @@ sudo a2enmod proxy_http
 sudo systemctl apache2 restart
 sudo apt-get install curl
 sudo apt-get install mysql-server
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 14AA40EC0831756756D7F66C4F4EA0AAE5267A6C
+# als root: sudo su
+echo "deb http://ppa.launchpad.net/ondrej/php/ubuntu focal main" > /etc/apt/sources.list.d/php.list
+echo "deb-src http://ppa.launchpad.net/ondrej/php/ubuntu focal main" >> /etc/apt/sources.list.d/php.list
+# sicherstellen, dass alles aktuell ist
+apt update
+apt upgrade
+
+# die redland bindings herunterladen, da diese für 18.04 nicht mehr automatisch gebaut werden
+# benötigt für das php modul
+wget https://download.librdf.org/source/redland-bindings-1.0.17.1.tar.gz
+tar xf redland-bindings-1.0.17.1.tar.gz
+cd redland-bindings-1.0.17.1
+
+# installieren der bau voraussetzungen
+sudo apt install php5.6 php5.6-curl libapache2-mod-php5.6 php5.6-intl build-essential autoconf automake bison flex re2c gdb libtool make pkgconf valgrind git libxml2-dev libsqlite3-dev librdf0 libtool swig redland-utils librdf0-dev raptor2-utils libraptor2-0 libraptor2-dev rasqal-utils librasqal3 librasqal3-dev php5.6-dev
+
+# bauen der php bindings + installieren dieser
+./autogen.sh --with-php
+cd php
+make
+make install
+
+# aktivieren des php moduls
+a2enmod php5.6
+cd /etc/php/5.6/apache2/conf.d
+cp 20-tokenizer.ini 20-redland.ini
+nano 20-redland.ini # tokenizer.so ändern auf redland.so
+service apache2 restart
+
+# erstellen einer phpinfo datei, um das vorhandensein von redland.so zu prüfen
+nano /opt/regal/drupal/info.php # folgender inhalt: <?php phpinfo(); ?>
+
+
 sudo apt-get install libapache2-mod-php5 php5-gd php5-common php5-mysql php5-librdf php5-curl php5-intl
 #on Ubuntu 14.04
 sudo php5enmod redland
