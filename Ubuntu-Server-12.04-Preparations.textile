@@ -4,7 +4,7 @@ sudo adduser --home /opt/edoweb edoweb
 sudo adduser edoweb sudo
 sudo su -l edoweb
 #...Download jdk ...
-# z.B. von ellinet-dev: scp edoweb@ellinet-dev.hbz-nrw.de:~/jdk-8u151-linux-x64.tar.gz 
+# z.B. von ellinet-dev: scp edoweb@ellinet-dev.hbz-nrw.de:~/jdk-8u151-linux-x64.tar.gz .
 tar -xzf jdk-8u5-linux-x64.tar.gz
 sudo mv jdk1.8.0_05 /opt/
 cd /opt/
