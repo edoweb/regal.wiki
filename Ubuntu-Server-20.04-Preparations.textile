@@ -1,39 +1,20 @@
 bc.. 
 #Create User
-sudo adduser --home /opt/edoweb edoweb
-sudo adduser edoweb sudo
-sudo su -l edoweb
+sudo adduser --home /usr/local/toscience --ingroup users toscience
+sudo adduser toscience sudo
+sudo su toscience
 #...Download jdk ...
-# z.B. von ellinet-dev: scp edoweb@ellinet-dev.hbz-nrw.de:~/jdk-8u151-linux-x64.tar.gz .
-# hier stattdessen neueste Version von Java 8 nehmen, z.B. jdk1.8.0_251
-tar -xzf jdk-8u5-linux-x64.tar.gz
-sudo mv jdk1.8.0_05 /opt/
-cd /opt/
-ls
-ln -s jdk1.8.0_05 jdk
-ln -s jdk java
-sudo update-alternatives --install "/usr/bin/java" "java" "/opt/jdk/bin/java" 1
-sudo update-alternatives --install "/usr/bin/javac" "javac" "/opt/jdk/bin/javac" 1
-sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/opt/jdk/bin/javaws" 1
-sudo update-alternatives --install "/usr/bin/jar" "jar" "/opt/jdk/bin/jar" 1
-sudo update-alternatives --set "java" "/opt/jdk/bin/java" 
-sudo update-alternatives --set "javac" "/opt/jdk/bin/javac" 
-sudo update-alternatives --set "jar" "/opt/jdk/bin/jar"
-sudo update-alternatives --set "javaws" "/opt/jdk/bin/javaws"
+# hier die neueste Version von Java 8 nehmen; vom Paketmanager unterstützte Version verwenden:
+sudo apt-get install openjdk-8-jre openjdk-8-jdk maven apache2 curl mysql-server  # das installiert auch openjdk-8-jre-headless
 java -version
-sudo apt-get install maven
-java -version
+  openjdk version "1.8.0_292"
 mvn -version
-sudo apt-get install apache2
 sudo service apache2 restart
-sudo a2enmod proxy
-sudo a2enmod rewrite
-sudo a2enmod proxy_http
-sudo systemctl apache2 restart
-sudo apt-get install curl
-sudo apt-get install mysql-server
+a2dismod mpm_prefork
+sudo a2enmod proxy rewrite proxy_http mpm_event
+sudo systemctl restart apache2
+# Import Schlüssel für Repository von Ondrej Sury für PHP
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 14AA40EC0831756756D7F66C4F4EA0AAE5267A6C
-# als root: sudo su
 echo "deb http://ppa.launchpad.net/ondrej/php/ubuntu focal main" > /etc/apt/sources.list.d/php.list
 echo "deb-src http://ppa.launchpad.net/ondrej/php/ubuntu focal main" >> /etc/apt/sources.list.d/php.list
 # Sicherstellen, dass alles aktuell ist
@@ -42,12 +23,13 @@ apt upgrade
 
 # Die redland bindings herunterladen, da diese für 18.04 nicht mehr automatisch gebaut werden
 # Benötigt für das php modul
+cd /usr/local/toscience/redland_bindings
 wget https://download.librdf.org/source/redland-bindings-1.0.17.1.tar.gz
 tar xf redland-bindings-1.0.17.1.tar.gz
 cd redland-bindings-1.0.17.1
 
 # Installieren der Bau-Voraussetzungen
-sudo apt install php5.6 php5.6-curl libapache2-mod-php5.6 php5.6-intl build-essential autoconf automake bison flex re2c gdb libtool make pkgconf valgrind git libxml2-dev libsqlite3-dev librdf0 libtool swig redland-utils librdf0-dev raptor2-utils libraptor2-0 libraptor2-dev rasqal-utils librasqal3 librasqal3-dev php5.6-dev
+sudo apt install php5.6 php5.6-curl php5.6-fpm php5.6-intl build-essential autoconf automake bison flex re2c gdb libtool make pkgconf valgrind git libxml2-dev libsqlite3-dev librdf0 libtool swig redland-utils librdf0-dev raptor2-utils libraptor2-0 libraptor2-dev rasqal-utils librasqal3 librasqal3-dev php5.6-dev
 
 # Bauen der php bindings + installieren dieser
 ./autogen.sh --with-php
