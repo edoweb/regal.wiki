@@ -1,6 +1,7 @@
 h2. Required
 
 "See complete install protocol for ubuntu server 20.04":https://github.com/edoweb/regal/wiki/Ubuntu-Server-20.04-Preparations
+"See complete install protocol for ubuntu server 18.04":https://github.com/edoweb/regal/wiki/Ubuntu-Server-18.04-Preparations
 
 - apache2  
 - mod_proxy 
