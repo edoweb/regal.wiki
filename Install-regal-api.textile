@@ -3,25 +3,17 @@ h2. Required
 "See complete install protocol for ubuntu server 20.04":https://github.com/edoweb/regal/wiki/Ubuntu-Server-20.04-Preparations
 "See complete install protocol for ubuntu server 18.04":https://github.com/edoweb/regal/wiki/Ubuntu-Server-18.04-Preparations
 
-- apache2  
-- mod_proxy 
-- mod_rewrite
-
-- maven3
-- git
-- java 8
-
 h2. Download
 
 Prepare install dir and download source.
 
-bc.. mkdir -p ~/local/opt/regal
-sudo chown -R user ~/local/opt/regal
-cd ~/local/opt/regal
+bc.. mkdir -p /opt/toscience
+sudo chown -R toscience /opt/toscience
+cd /opt/toscience
+mkdir toscience-tmp
 git clone https://github.com/hbz/to.science.install.git 
-cd ~/local/opt/regal/to.science.install
+cd to.science.install
 cp variables.conf.tmpl variables.conf
-mkdir ~/local/opt/regal/regal-tmp
 
 h2. Edit 
 
@@ -29,7 +21,7 @@ p. Edit variables.conf as you need e.g. If you stick to the defaults you can lea
 
 If you intend to install the regal-drupal frontend as well, it is recommended to proceed "here":https://github.com/edoweb/regal/wiki/Apache-Configuration.
 
-bc.. ARCHIVE_HOME=~/local/opt/regal
+bc.. ARCHIVE_HOME=/opt/toscience
 SERVER=localhost
 FEDORA_USER=admin
 PASSWORD=admin
@@ -62,21 +54,18 @@ h2. Install
 
 p. This will install all components. 
 
-Elasticsearch 1.1.0 is needed. The install-elasticsearch script *forces* a downgrade!
-*Be careful*
-
-bc.. ./install-elasticsearch.sh #WARNING this will force a downgrade to elasticsearch-1.1.0
+Elasticsearch 1.1.0 has already been installed.
 
 bc.. ./install-fedora.sh 
 ./install-play.sh
 
-p. Install regal
+p. Install toscience API
 
-bc.. ./install-regal-api.sh
+bc.. ./install-to.science.api.sh
 
 p. Known Bug: If the installation fails to download typesafe_play2.3 dependency, simply try again please:
 
-bc.. ./install-regal-api.sh
+bc.. ./install-to.science.api.sh
 
 h2. Restart and apply all changes
 
