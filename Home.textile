@@ -1,5 +1,7 @@
 !https://raw.github.com/edoweb/regal/gh-pages/img/logo.png!
 
+DEPRECATED. Content has moved to https://github.com/hbz/to.science/wiki and will not be updated here!
+
 Regal - repository for electronic documents and bibliographic data
 
 *Version 0.7.0*
